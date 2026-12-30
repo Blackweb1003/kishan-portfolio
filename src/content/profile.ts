@@ -12,6 +12,8 @@ type Profile = {
     endYear: number;
     status: "Completed";
   };
+  email: string;
+  resume: `/resume/${string}.pdf`;
   links: {
     github: `https://github.com/${string}`;
     linkedin: `https://www.linkedin.com/in/${string}`;
@@ -35,6 +37,8 @@ export const profile = {
     endYear: 2026,
     status: "Completed",
   },
+  email: "kishanmalkam255@gmail.com",
+  resume: "/resume/Kishan_Malkam_Portfolio_Resume.pdf",
   links: {
     github: "https://github.com/Blackweb1003",
     linkedin: "https://www.linkedin.com/in/kishan-malkam-a3a361298",

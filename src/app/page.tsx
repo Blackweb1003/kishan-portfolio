@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ProjectCard } from "@/components/projects/project-card";
 import { HeroBlueprint } from "@/components/ui/hero-blueprint";
 import { ActionLink } from "@/components/ui/action-link";
+import { CopyEmail } from "@/components/ui/copy-email";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
@@ -26,6 +27,7 @@ export default function Home() {
             <div className={styles.actions}>
               <ActionLink href="#work" variant="primary">View selected work</ActionLink>
               <ActionLink href="#contact">Get in touch</ActionLink>
+              <ActionLink href={profile.resume} newTab>View resume (PDF) <span aria-hidden="true">↗</span></ActionLink>
             </div>
           </div>
           <HeroBlueprint />
@@ -77,8 +79,13 @@ export default function Home() {
         <section id="contact" className={`${styles.section} ${styles.detailSection}`} aria-labelledby="contact-title" tabIndex={-1}>
           <h2 id="contact-title" className={`${styles.sectionTitle} section-reveal`}>Contact</h2>
           <div>
-            <p className={styles.contactCopy}>For recruiting inquiries or technical conversations, reach out on LinkedIn.</p>
+            <p className={styles.contactCopy}>If you’re hiring for an entry-level role in full-stack development, backend engineering, or applied AI, email me with the role and a link to the job description.</p>
+            <div className={styles.emailActions}>
+              <a className={styles.emailLink} href={`mailto:${profile.email}`}>{profile.email}</a>
+              <CopyEmail email={profile.email} statusClassName={styles.copyStatus} />
+            </div>
             <div className={styles.contactLinks}>
+              <ActionLink href={profile.resume} download>Download resume (PDF)</ActionLink>
               <ActionLink href={profile.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></ActionLink>
               <ActionLink href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></ActionLink>
             </div>

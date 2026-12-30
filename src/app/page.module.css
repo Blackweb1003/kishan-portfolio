@@ -180,11 +180,42 @@
   font-size: 0.8125rem;
 }
 
-.contactLinks {
+.emailActions, .contactLinks {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
+}
+
+.emailActions {
   margin-block-start: var(--space-3);
+}
+
+.emailLink {
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  align-content: center;
+  border-radius: var(--radius-control);
+  color: var(--accent-soft);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  transition: color var(--transition-fast) var(--ease-out);
+}
+
+.emailLink:is(:hover, :focus-visible) {
+  color: var(--accent-hover);
+}
+
+.copyStatus {
+  flex-basis: 100%;
+  min-block-size: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.contactLinks {
+  margin-block-start: var(--space-1);
 }
 
 .contactLinks a span {

@@ -33,7 +33,7 @@ The owner approved the dark forest-green prototype. These are the base colors de
 
 - Keep project summaries, stacks, features, statuses, and approved links in [`projects.ts`](../src/content/projects.ts). The [Smart Resume Analyzer](https://github.com/Blackweb1003/Resume-Analyzer-ATS-), [MERZADO](https://github.com/Blackweb1003/b2b-rfq-marketplace), and [OpusTracker](https://github.com/Blackweb1003/OpusTracker) stacks and features come from their public READMEs. GitHub marked all three repositories public, and their pages returned HTTP 200 without signing in. The status labels describe the local setup documented by each repository, not a verified deployment.
 - DentDesk is the flagship. Its source is private; disclose only the owner-approved multi-tenant clinic scope and development status. Its stack is not disclosed. No private links or unconfirmed hosted demo URLs are published.
-- Screenshots for all four projects are pending Phase 7. Until owner-approved captures are available, use the labeled CSS concept illustrations. Place approved captures under `public/projects/` and add the corresponding `image` path and descriptive alt text in [`projects.ts`](../src/content/projects.ts). The existing media slot uses `next/image` and reserves space at each breakpoint.
+- Use labeled CSS concept illustrations until owner-approved captures are available. Place approved captures under `public/projects/` and add the corresponding `image` path and descriptive alt text in [`projects.ts`](../src/content/projects.ts). The existing media slot uses `next/image` and reserves space at each breakpoint.
 
 ## Phase 5 — Technical case studies
 
@@ -43,7 +43,7 @@ The owner approved the dark forest-green prototype. These are the base colors de
   - **MERZADO:** [README validation report](https://github.com/Blackweb1003/b2b-rfq-marketplace/blob/18111b85c6993e01689ad63f1873f4443715952e/README.md#testing-and-validation), [RFQ routes](https://github.com/Blackweb1003/b2b-rfq-marketplace/blob/18111b85c6993e01689ad63f1873f4443715952e/backend/app/routers/rfqs.py), and [quotation routes](https://github.com/Blackweb1003/b2b-rfq-marketplace/blob/18111b85c6993e01689ad63f1873f4443715952e/backend/app/routers/quotations.py).
   - **OpusTracker:** [README and local demo setup](https://github.com/Blackweb1003/OpusTracker/blob/1bc614ad1a134ab61fd66bc20dedbf50b36e17bd/README.md) and [account-scoped application and summary routes](https://github.com/Blackweb1003/OpusTracker/blob/1bc614ad1a134ab61fd66bc20dedbf50b36e17bd/backend/app/main.py).
 - DentDesk shows only an intended product-scope diagram for dental clinics. No private repository, architecture, stack, credentials, or test results are disclosed. No hosted demos have been confirmed for these case studies.
-- Approved screenshots remain deferred to Phase 7. To add a case-study gallery, supply `caseStudy.gallery` entries with a local `/projects/…` path, descriptive alt text, and a caption that explains what the screenshot shows. Empty galleries are not rendered.
+- To add a case-study gallery, supply `caseStudy.gallery` entries with a local `/projects/…` path, descriptive alt text, and a caption that explains what the screenshot shows. Empty galleries are not rendered.
 
 ## Phase 6 — Motion and accessible interactions
 
@@ -58,3 +58,23 @@ The owner approved the dark forest-green prototype. These are the base colors de
 - Keyboard and mobile touch checks covered the hero layer controls, project links, public diagram steps, and focus on return to Selected Work. Chrome verified readable content and working controls with JavaScript disabled, plus reduced-motion behavior. Edge `159.0.4402.78` confirmed the home-to-project transition and return focus. Theme persistence is inapplicable to the approved dark-only site.
 - Axe reported zero WCAG A/AA violations across the five desktop pages and the mobile MERZADO case study. Browser monitoring recorded zero unexpected console errors, warnings, or failed requests. The deliberate HTTP 404 produced the expected console entry.
 - At 4× CPU throttling, 48 frame intervals sampled during hero layer changes had 95th percentiles of 13.7 ms on desktop and 13.9 ms in mobile emulation. Measured homepage layout shift was `0` in both runs. The full-page samples also recorded a 133 ms desktop task and a 92 ms mobile task. A separate interaction check recorded no long tasks during layer selection.
+
+## Phase 7 — Final content, contact and resume
+
+- Keep the confirmed email and approved PDF path in `profile.ts`. The hero opens the PDF in a new tab and announces this behavior in the link’s accessible name. Contact uses a same-origin download link for the same file. Keep the approved PDF at [public/resume/Kishan_Malkam_Portfolio_Resume.pdf](../public/resume/Kishan_Malkam_Portfolio_Resume.pdf).
+- Lead with email for recruiter inquiries. The address is visible and selectable, and the `mailto:` link works without JavaScript. The copy button uses the Clipboard API and announces success or manual copy instructions through a polite status region. Keyboard focus stays on the button.
+- Reviewed the corrected PDF visually and by extracting its text and link targets. It contains the confirmed email, uses the existing profile and repository links, and has no mobile number or template placeholders. The name, education, and project summaries agree with the site and the documented public project scope.
+- Rechecked the public project READMEs and relevant source. Smart Resume Analyzer documents PDF extraction, hybrid matching and optional Gemini feedback. MERZADO documents local evaluation and the buyer and supplier workflows. OpusTracker uses psycopg and limits edits to application status. All four case studies remain intact, including DentDesk’s owner-approved scope.
+- The GitHub profile and all three public project repositories returned HTTP 200 without authentication. LinkedIn returned HTTP 999 during the external check. The site and PDF both use the existing owner-confirmed LinkedIn URL.
+
+### Deferred assets
+
+- Owner-approved application screenshots are pending for DentDesk, Smart Resume Analyzer, MERZADO, and OpusTracker. Use synthetic data and provide descriptive alt text for `image` and `caseStudy.gallery` entries. The labeled concept illustrations serve as previews until those screenshots arrive.
+- Approved live demo URLs are pending for all four projects. The existing optional `demo` field supports approved public demos. DentDesk requires separate approval for a public demo.
+
+### Production verification
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed. The build prerendered the homepage and all four case studies.
+- Chrome `159.0.8154.113` opened the approved PDF in its viewer and downloaded it with the expected filename and identical bytes. Verified keyboard activation of the `mailto:` link, the clipboard contents after keyboard and touch activation, and visible feedback in the live status region for successful and denied writes. Email and PDF links remained available with JavaScript disabled.
+- The homepage and all four case studies fit at 320, 375, 390, 720, 768, 1024, and 1440 CSS pixels. All four case studies loaded directly and on refresh. Back links and unknown-route recovery focused Selected Work. Reduced motion kept the hero readable without its entrance animation.
+- Axe reported zero WCAG A/AA violations on the five desktop pages and the 320 px homepage. The browser checks reported zero unexpected errors or failed requests.

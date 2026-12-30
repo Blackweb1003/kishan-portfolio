@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phases 1–6 complete — Phase 7 not started\
+**Status:** Phases 1–7 complete.\
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -122,7 +122,7 @@ Known profile foundation (verify with owner before public release):
 - Location: Hyderabad, India, subject to confirmation.
 - GitHub profile: https://github.com/Blackweb1003
 - LinkedIn: https://www.linkedin.com/in/kishan-malkam-a3a361298
-- Confirm the final resume file, email, phone visibility, headline and job-search availability. No personal phone, address, academic marks or other sensitive details by default.
+- Public email: kishanmalkam255@gmail.com. Use the approved PDF at `public/resume/Kishan_Malkam_Portfolio_Resume.pdf` and omit the mobile number.
 
 Prioritize skills Kishan can defend: Python, FastAPI, REST APIs, SQLAlchemy, Pydantic, PostgreSQL, SQL, React, JavaScript/TypeScript, Git, HTML/CSS, Linux, Docker fundamentals, ML/NLP and testing. Confirm Node.js/MongoDB proficiency and any other additions; distinguish familiarity from hands-on capability.
 
@@ -216,12 +216,12 @@ Do not add a blog, project search, dashboard, testimonials, counters or contact 
 **Goal:** demonstrate real work rather than decorative cards.
 
 - Confirm project names, repository URLs, available demos, and what may be disclosed for private projects.
-- Review public repository documentation for the cards. With owner approval, use clearly labeled concept illustrations in Phase 4 and defer real application screenshots to Phase 7.
+- Review public repository documentation for the cards. With owner approval, use clearly labeled concept illustrations until approved application screenshots are available.
 - Implement typed project metadata, image optimization and selected-work layout.
 - Show descriptive repo and demo links only for confirmed targets. For unfinished/private work, disclose status without exposing private links.
 - Build a distinctive flagship card for DentDesk and complementary cards for the remaining projects.
 
-**Acceptance:** accurate titles, summaries, features, statuses, and documented stacks where available; private or unverified details are not presented as facts. Public source links must resolve without sign-in. Cards support optional optimized screenshots and show labeled concept illustrations until approved screenshots arrive in Phase 7. Previews must work on mobile and desktop.
+**Acceptance:** accurate titles, summaries, features, statuses, and documented stacks where available; private or unverified details are not presented as facts. Public source links must resolve without sign-in. Cards support optional optimized screenshots and show labeled concept illustrations until approved screenshots arrive. Previews must work on mobile and desktop.
 
 **Commit:** `feat: add evidence-backed project showcase`
 
@@ -254,13 +254,13 @@ Do not add a blog, project search, dashboard, testimonials, counters or contact 
 **Goal:** make the site application-ready.
 
 - Confirm contact details and which are appropriate for public display.
-- Obtain the latest approved resume PDF; ensure it matches portfolio facts. Use a named local file with a real download/view action.
-- Verify all repo, LinkedIn and demo links; remove inaccessible or unapproved links rather than faking functionality.
-- Obtain owner-approved application screenshots for DentDesk, Smart Resume Analyzer, MERZADO, and OpusTracker. Use synthetic data, especially for clinics, resumes, and job applications; no real records or credentials.
-- Audit grammar, content claims, project status, images and image alt text.
+- Serve the approved PDF at `public/resume/Kishan_Malkam_Portfolio_Resume.pdf` with separate view and download actions. Check its contact details and claims against the portfolio and available public evidence.
+- Provide a `mailto:` link and a keyboard-accessible copy control with success and failure feedback. Preserve the supplied GitHub and LinkedIn profile links and verify the public source links.
+- Review project copy and statuses against public evidence and retain all four case studies. Keep DentDesk within its approved product scope.
+- Keep optional screenshots and demo links supported. The owner deferred both assets for all four projects. Future screenshots require owner approval and synthetic data, with particular care for clinic, resume, and job-application records.
 - If a new contact form or analytics service is desired, obtain the owner's approval before introducing the service, consent handling or credentials.
 
-**Acceptance:** contact links are correct, the resume opens/downloads if present, no unnecessary private details, and all content is owner-approved.
+**Acceptance:** the confirmed email opens a mail composer where configured and can be copied using an accessible control. The approved PDF opens and downloads, contains the confirmed email, and has no mobile number, placeholders, or unresolved conflicts with verified project facts. All four case studies load with existing design and motion behavior. Responsive and accessibility checks, lint, typecheck, and the production build pass. Screenshots and demo links are documented as deferred.
 
 **Commit:** `feat: finalize recruiter-facing content`
 
@@ -323,7 +323,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 | 4 — Project showcase | Complete | Lint, typecheck, and production build passed. Chromium verified layout from 320 to 1440 px and visible keyboard focus on source links. All three public repository pages returned HTTP 200 without sign-in. DentDesk has no source or demo link. Both image layouts loaded an optimized test image; the temporary fixture was removed. Approved screenshots for all four projects are pending Phase 7. |
 | 5 — Case studies | Complete | Lint, typecheck, and production build passed. All four prerendered slugs returned HTTP 200 on direct load and refresh with unique metadata. Unknown slugs returned a noindex HTTP 404 with a working recovery link. Chromium verified 320–1440 px layouts, labeled diagrams, keyboard focus on return to Selected Work, and HTTP 200 for all three public source links. The optional gallery loaded an optimized test image; the fixture was removed. DentDesk shows approved scope only. Screenshots remain pending Phase 7. |
 | 6 — Motion & accessibility | Complete | Lint, typecheck, and production build passed. Chrome verified the home page and all four case studies at 320–1440 px, plus keyboard and touch flows, reduced motion, and navigation with JavaScript disabled. Edge confirmed cross-document transitions and return focus. Axe found zero WCAG A/AA violations on the five desktop pages and the tested mobile case study. The production run had zero unexpected browser errors or failed requests. See [Phase 6 verification](docs/decisions.md#phase-6--motion-and-accessible-interactions) for performance measurements. |
-| 7 — Content & contact | Not started | — |
+| 7 — Content & contact | Complete | Lint, typecheck, and production build passed. Chrome verified the approved PDF view and download, email actions, and all four case studies at 320–1440 px. Axe reported zero violations in the tested WCAG A/AA checks. Approved screenshots and live demo URLs remain deferred. See [Phase 7 decisions](docs/decisions.md#phase-7--final-content-contact-and-resume). |
 | 8 — QA & optimization | Not started | — |
 | 9 — Deployment | Not started | — |
 | 10 — Maintenance | Pending release | — |
@@ -333,7 +333,6 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 - Whether to add a light theme or a profile portrait beyond the approved prototype.
 - Public location and job-search availability.
 - Approved screenshots using synthetic data, any future demo URLs, and owner-confirmed contributions or independently verified results for case studies.
-- Approved resume PDF and contact details.
 - GitHub remote, public audience, domain and deployment provider.
 
 Phase 1 does not depend on these decisions. Do not ask for all of them at once; resolve them when required.
