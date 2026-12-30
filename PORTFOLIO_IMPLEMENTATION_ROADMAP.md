@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phases 1 and 2 complete — Phase 3 not started  
+**Status:** Phases 1–3 complete — Phase 4 not started  
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -318,7 +318,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 |---|---|---|
 | 1 — Foundation | Complete | Clean `npm ci` (strict peer and engine checks), `npm run lint`, `npm run typecheck`, and `npm run build` passed. `npm run dev` served `/` with HTTP 200, expected metadata, and compiled Tailwind CSS. Staged diff and credential scan reviewed. |
 | 2 — Design system & approval | Complete | Owner approved the revised forest-green prototype. Lint, typecheck, and production build passed. Desktop/mobile layout, keyboard focus, reduced motion, and 200% text sizing verified. Lowest measured text contrast after the palette revision: 7.08:1. |
-| 3 — Homepage | Not started | — |
+| 3 — Homepage | Complete | Lint, typecheck, and production build passed. Chromium verified keyboard focus and anchor navigation, mobile touch targets, reduced-motion readability, and layouts from 320 to 1440 px. Both supplied profile links launched correctly; GitHub returned HTTP 200 and LinkedIn returned HTTP 999 in the verification environment. The existing project showcase was preserved for Phase 4. |
 | 4 — Project showcase | Not started | — |
 | 5 — Case studies | Not started | — |
 | 6 — Motion & accessibility | Not started | — |
@@ -330,7 +330,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 ### Decisions to confirm later
 
 - Whether to add a light theme or a profile portrait beyond the approved prototype.
-- Exact public name/headline, location and availability.
+- Public location and job-search availability.
 - Accurate project URLs, permission, naming/status, screenshots and evidence.
 - Approved resume PDF and contact details.
 - GitHub remote, public audience, domain and deployment provider.

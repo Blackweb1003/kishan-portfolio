@@ -154,7 +154,7 @@
   background: var(--art-highlight);
 }
 
-.work, .about {
+.work, .section {
   border-block-start: var(--stroke) solid var(--line);
   padding-block-start: var(--space-6);
 }
@@ -168,7 +168,7 @@
   margin-block-end: var(--space-4);
 }
 
-.sectionHeading h2, .about h2 {
+.sectionHeading h2, .sectionTitle {
   font-size: clamp(2rem, 5vw, 3.25rem);
   font-weight: 600;
   letter-spacing: var(--tracking-heading);
@@ -188,35 +188,135 @@
   gap: var(--space-3);
 }
 
-.about {
+.section {
+  margin-block-start: var(--section-space);
+}
+
+.detailSection {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: var(--space-4);
-  margin-block: var(--section-space) var(--space-6);
-  padding-block-end: var(--space-6);
 }
 
-.about p {
-  max-inline-size: 43ch;
+.prose, .contactCopy {
+  max-inline-size: 52ch;
   color: var(--ink-soft);
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 1.65vw, 1.125rem);
+  line-height: 1.65;
 }
 
-.about a {
+.prose {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.prose .lead {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--stroke);
+  margin-block-start: var(--space-4);
+  overflow: hidden;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--line);
+}
+
+.skillGroup {
+  min-inline-size: 0;
+  padding: var(--space-4) clamp(1.25rem, 2.6vw, 2rem);
+  background: var(--surface);
+}
+
+.skillGroup h3 {
+  color: var(--accent-soft);
+  font-family: var(--type-mono);
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-block-start: var(--space-2);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.education h3 {
+  max-inline-size: 30ch;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.education p {
+  margin-block-start: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.education .educationDates {
+  color: var(--ink-muted);
+  font-family: var(--type-mono);
+  font-size: 0.8125rem;
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.contactLinks a span {
+  color: var(--accent-soft);
+}
+
+.footer {
+  margin-block-start: var(--section-space);
+  border-block-start: var(--stroke) solid var(--line);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.footerInner small {
+  font-size: inherit;
+}
+
+.footer a {
   display: inline-flex;
   min-block-size: 2.75rem;
   align-items: center;
   gap: var(--space-1);
-  margin-block-start: var(--space-2);
   border-radius: var(--radius-control);
-  color: var(--accent);
+  color: var(--accent-soft);
   text-decoration: underline;
   text-underline-offset: 0.25em;
   transition: color var(--transition-fast) var(--ease-out);
 }
 
-.about a:is(:hover, :focus-visible) {
+.footer a:is(:hover, :focus-visible) {
   color: var(--accent-hover);
 }
 
@@ -254,7 +354,7 @@
 }
 
 @media (max-width: 42rem) {
-  .projects, .about {
+  .projects, .detailSection, .skillGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

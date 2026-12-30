@@ -22,3 +22,9 @@ The owner approved the dark forest-green prototype. These are the base colors de
 - Use quiet forest tones for grid lines and concept artwork. Keep the brightest green for primary actions and visible focus. Interactive outlines use stronger contrast than decorative borders.
 - Use self-hosted Geist Sans and Geist Mono. Keep the two-column editorial hero on desktop and the stacked layout on mobile. Give DentDesk the full-width project feature; supporting projects use smaller cards.
 - Keep the prototype dark-only and photo-free. Project copy remains provisional, and CSS illustrations are concepts rather than product screenshots. Motion uses a short entrance and CSS transitions with reduced-motion support.
+
+## Phase 3 — Homepage and profile
+
+- Keep user-confirmed profile, education, and professional links in [`profile.ts`](../src/content/profile.ts), and technical skills in [`skills.ts`](../src/content/skills.ts). Omit unconfirmed location, email, phone, and resume actions.
+- Keep all four navigation links visible at small widths. Native fragment links support keyboard and touch without a disclosure menu or custom navigation JavaScript.
+- Keep the approved forest-green design, hero illustration, and provisional selected-work cards. Project evidence and revised cards belong to Phase 4.

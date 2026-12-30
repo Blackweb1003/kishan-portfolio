@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { profile } from "@/content/profile";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -21,8 +22,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Kishan Malkam | Developer Portfolio",
-  description: "The developer portfolio of Kishan Malkam.",
+  title: `${profile.displayName} | ${profile.title}`,
+  description: `${profile.fullName} is a ${profile.title} focused on ${profile.specialization}.`,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
