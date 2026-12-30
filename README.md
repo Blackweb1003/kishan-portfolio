@@ -29,7 +29,7 @@ The site uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, an
 
 Edit the name, bio, degree, and contact links in [`profile.ts`](src/content/profile.ts) and the categorized skills in [`skills.ts`](src/content/skills.ts).
 
-Edit the showcase in [`projects.ts`](src/content/projects.ts). Screenshot approval and image setup are tracked in the [Phase 4 decisions](docs/decisions.md#phase-4--project-showcase).
+Edit the showcase and case studies in [`projects.ts`](src/content/projects.ts). The [Phase 5 decisions](docs/decisions.md#phase-5--technical-case-studies) record the public source evidence and optional screenshot gallery setup.
 
 Geist Sans and Geist Mono are self-hosted from `geist@1.10.0` under the [SIL Open Font License](src/app/fonts/LICENSE.txt).
 

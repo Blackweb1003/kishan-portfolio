@@ -95,6 +95,22 @@
   padding-block-start: var(--space-4);
 }
 
+.caseLink {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--accent-soft);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.caseLink:is(:hover, :focus-visible) {
+  color: var(--accent-hover);
+}
+
 .status {
   display: flex;
   flex-basis: 100%;
