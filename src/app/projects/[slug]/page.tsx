@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyLayout } from "@/components/projects/case-study-layout";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/page-metadata";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -21,10 +22,7 @@ async function resolveProject(params: ProjectPageProps["params"]) {
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const project = await resolveProject(params);
-  return {
-    title: `${project.title} | ${profile.displayName}`,
-    description: project.description,
-  };
+  return pageMetadata(`${project.title} | ${profile.displayName}`, project.description, `/projects/${project.slug}`);
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

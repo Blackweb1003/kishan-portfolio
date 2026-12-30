@@ -1,6 +1,9 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { BackToWorkLink } from "@/components/projects/back-to-work-link";
 import styles from "@/components/projects/case-study.module.css";
+import { profile } from "@/content/profile";
+
+export const metadata = { title: `Page not found | ${profile.displayName}` };
 
 export default function NotFound() {
   return (

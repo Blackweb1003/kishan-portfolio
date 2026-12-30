@@ -78,3 +78,37 @@ The owner approved the dark forest-green prototype. These are the base colors de
 - Chrome `159.0.8154.113` opened the approved PDF in its viewer and downloaded it with the expected filename and identical bytes. Verified keyboard activation of the `mailto:` link, the clipboard contents after keyboard and touch activation, and visible feedback in the live status region for successful and denied writes. Email and PDF links remained available with JavaScript disabled.
 - The homepage and all four case studies fit at 320, 375, 390, 720, 768, 1024, and 1440 CSS pixels. All four case studies loaded directly and on refresh. Back links and unknown-route recovery focused Selected Work. Reduced motion kept the hero readable without its entrance animation.
 - Axe reported zero WCAG A/AA violations on the five desktop pages and the 320 px homepage. The browser checks reported zero unexpected errors or failed requests.
+
+## Phase 8 — SEO, performance and regression testing
+
+- Use distinct titles, descriptions, and Open Graph text for the homepage and each case study. The original KM favicon and shared 1200 × 630 Open Graph artwork use the forest-green palette. The artwork is a branded graphic based on the portfolio’s blueprint.
+- Preview HTML and downloadable assets use `X-Robots-Tag: noindex, nofollow`. HTML also carries a robots meta tag. `robots.txt` lets crawlers read those directives and omits a sitemap URL. The preview sitemap has no entries. Keep hosting access controls in place when a preview needs to be private.
+- Canonical URLs, Open Graph image URLs, and a five-entry sitemap require a valid HTTPS origin in `PORTFOLIO_SITE_URL` and an explicit `PORTFOLIO_INDEXABLE=true` at build time. The sitemap follows the same case-study inventory as the static routes. The portfolio has no configured production origin.
+- Keep the installed Geist typefaces and variable weight ranges. Latin subsetting reduced the two WOFF2 files from 140,960 bytes to 81,560 bytes and retained every font-supported character used by the site. Both use `font-display: swap`. The tested Geist Sans preload competed with first paint on the throttled mobile profile, so the final build loads both fonts through CSS.
+- Render optional screenshots with server-side Next.js image props, responsive sizes and native lazy loading. Existing image slots reserve their dimensions. The only application Client Component is copy-email. The hero and architecture diagrams continue to use native radios and CSS.
+- The lockfile adds `playwright@1.66.1` and `axe-core@4.14.1` as development dependencies. The Playwright package exposes its test runner and axe-core adds the browser checks without changing the supported Node.js versions.
+- The credential-pattern scan of tracked content and all existing commits had no matches. DentDesk still exposes only its approved product scope. The PDF matches the approved Phase 7 file byte for byte, contains the confirmed email, and has no mobile number or placeholder text.
+- GitHub and the three public project repositories returned HTTP 200. LinkedIn returned HTTP 999, so the existing owner-confirmed destination is retained. The live application screenshots and demo URLs listed in Phase 7 remain deferred.
+
+### Production verification
+
+- A clean `npm ci --strict-peer-deps --engine-strict`, lint, typecheck, and production build passed with Node.js 24.15.0 and npm 11.12.1. The clean install ran in an isolated copy of the same source and lockfile because a running local process held a native dependency open. The full npm advisory audit and the production-only audit reported zero known vulnerabilities.
+- The 21 Playwright tests passed in Chrome 159.0.8154.113 and Edge 159.0.4402.78. The suite covers direct and in-site case-study navigation, 404 recovery, PDF viewing and download bytes, keyboard and touch input, email copy success and failure, reduced motion, and core flows with JavaScript disabled.
+- The homepage and four case studies fit at 320, 375, 390, 720, 768, 1024, and 1440 CSS px. The suite scanned each page at 320 and 1440 px in both browsers, with no reported axe WCAG A/AA violations. The tested pages had no browser errors or failed resource requests. The production image optimizer returned a smaller WebP when requested for the branded social card.
+- A separate loopback build with a reserved test origin returned five page-specific canonicals and Open Graph URLs, absolute social-image URLs, and the five sitemap entries advertised by `robots.txt`. An unknown route still returned a noindex 404 in that build.
+
+### Production performance
+
+The Phase 7 commit `c429265` and Phase 8 ran as local production builds on the same machine. Chrome 159.0.8154.113 used five cold navigations per route, viewport, and build, alternating build order. Desktop used 1440 × 900 without throttling. Mobile used 390 × 844, 4× CPU throttling, 150 ms latency, and 1.6 Mbps download and 0.75 Mbps upload. These are local lab measurements.
+
+| Route and profile | Median FCP (ms) | Median LCP (ms) | Median CLS |
+|---|---:|---:|---:|
+| Home, desktop | 108 → 108 | 108 → 108 | 0.0025 → 0.0025 |
+| Home, mobile | 872 → 872 | 872 → 872 | 0.0012 → 0.0012 |
+| MERZADO, desktop | 92 → 88 | 92 → 88 | 0.0014 → 0.0014 |
+| MERZADO, mobile | 780 → 772 | 780 → 772 | 0 → 0 |
+
+- The homepage transferred 142,903 → 137,417 encoded JavaScript bytes. MERZADO transferred 142,621 → 136,735 bytes across six → five script requests. Both pages transferred 140,960 → 81,560 font bytes.
+- In the mobile profile the later of the two font downloads finished at a median 1,880 → 1,496 ms on the homepage and 1,883 → 1,494 ms on MERZADO. The median count of long tasks during mobile startup fell from two to one on both routes.
+- Phase 8’s median 95th-percentile frame gap during hero and diagram selections ranged from 7.1 to 13.8 ms across the four scenarios. No long tasks occurred during those selections.
+- The tested pages used CSS artwork and downloaded zero project image bytes. The measurements cover a local server and simulated mobile conditions. Real-device field data, CDN behavior, approved screenshots, and live demo URLs remain outstanding.

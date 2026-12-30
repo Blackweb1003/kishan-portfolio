@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phases 1–7 complete.\
+**Status:** Phases 1–8 complete.\
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -267,11 +267,11 @@ Do not add a blog, project search, dashboard, testimonials, counters or contact 
 ### Phase 8 — SEO, performance and regression testing
 **Goal:** production-quality build with documented evidence.
 
-- Add metadata, canonical URL once known, Open Graph assets, favicon, sitemap and robots behavior for the selected environment. Keep private previews out of indexing; configure public indexing only upon release.
-- Optimize actual images and font loading. Measure production build performance and fix major issues rather than promising arbitrary scores.
-- Add focused Playwright coverage for homepage, project navigation, unknown route, theme (if included), mobile menu, keyboard flow, valid actions and reduced-motion behavior. Use stable selectors.
-- Check browser console, broken links, missing resources, accessibility and viewport widths (~320, 375, 768, 1024, 1440px). Validate with Chromium, plus other browsers where available.
-- Run clean install, lint, typecheck, production build and relevant automated tests; document actual results and skipped checks.
+- Review page metadata and descriptive links. Provide an original favicon and Open Graph artwork. Keep previews non-indexable and require an approved HTTPS origin and explicit release opt-in for canonicals and the sitemap.
+- Measure production build performance. Audit fonts, JavaScript, image loading, layout shifts, and interaction cost while preserving the approved visuals and keeping project screenshots and demo URLs deferred.
+- Cover navigation, all case studies, unknown routes, the resume, email, diagrams, keyboard and touch controls, reduced motion, and usability without JavaScript in Playwright. Check headings, accessibility, console errors, missing resources, and overflow from 320 px to desktop.
+- Review dependency advisories, exposed credentials, the public PDF, external links, and the limits of approved DentDesk disclosure.
+- Run clean install, lint, typecheck, production build, automated tests, and local production preview checks. Document observed results and limitations.
 
 **Acceptance:** no blocking errors; test results recorded, no major accessibility/overflow issue, no leaked secrets or unapproved PII, and production build passes.
 
@@ -281,7 +281,7 @@ Do not add a blog, project search, dashboard, testimonials, counters or contact 
 **Goal:** get a verified preview, then publish only with approval.
 
 - Confirm repository name, remote ownership, visibility and branch. Never overwrite an existing remote.
-- Document exact setup, environment variables (none expected), content editing and verification commands.
+- Document exact setup, approved public indexing configuration, content editing and verification commands.
 - Review Git diff, commit history and ignore rules; scan for secrets and personal records.
 - With owner approval, push to the selected GitHub repo. Deploy a preview using Vercel or another approved host. Check deployed routes, images, links and metadata.
 - Owner reviews the preview on phone and desktop. Confirm public content, resume, audience and optional custom domain before making it public or sharing with employers.
@@ -324,7 +324,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 | 5 — Case studies | Complete | Lint, typecheck, and production build passed. All four prerendered slugs returned HTTP 200 on direct load and refresh with unique metadata. Unknown slugs returned a noindex HTTP 404 with a working recovery link. Chromium verified 320–1440 px layouts, labeled diagrams, keyboard focus on return to Selected Work, and HTTP 200 for all three public source links. The optional gallery loaded an optimized test image; the fixture was removed. DentDesk shows approved scope only. Screenshots remain pending Phase 7. |
 | 6 — Motion & accessibility | Complete | Lint, typecheck, and production build passed. Chrome verified the home page and all four case studies at 320–1440 px, plus keyboard and touch flows, reduced motion, and navigation with JavaScript disabled. Edge confirmed cross-document transitions and return focus. Axe found zero WCAG A/AA violations on the five desktop pages and the tested mobile case study. The production run had zero unexpected browser errors or failed requests. See [Phase 6 verification](docs/decisions.md#phase-6--motion-and-accessible-interactions) for performance measurements. |
 | 7 — Content & contact | Complete | Lint, typecheck, and production build passed. Chrome verified the approved PDF view and download, email actions, and all four case studies at 320–1440 px. Axe reported zero violations in the tested WCAG A/AA checks. Approved screenshots and live demo URLs remain deferred. See [Phase 7 decisions](docs/decisions.md#phase-7--final-content-contact-and-resume). |
-| 8 — QA & optimization | Not started | — |
+| 8 — QA & optimization | Complete | Clean install, lint, typecheck, production build, and public SEO smoke checks passed. All 21 Playwright tests passed in Chrome and Edge. Axe reported zero violations in the tested checks. Paired production measurements recorded smaller font and JavaScript payloads with stable homepage paint and layout shift. See [Phase 8 verification](docs/decisions.md#phase-8--seo-performance-and-regression-testing). |
 | 9 — Deployment | Not started | — |
 | 10 — Maintenance | Pending release | — |
 

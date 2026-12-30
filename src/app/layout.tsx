@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
+import { siteOrigin } from "@/lib/site-config";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -22,8 +23,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.displayName} | ${profile.title}`,
-  description: `${profile.fullName} is a ${profile.title} focused on ${profile.specialization}.`,
+  title: profile.displayName,
+  robots: siteOrigin ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

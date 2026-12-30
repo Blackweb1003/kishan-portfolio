@@ -6,7 +6,14 @@ import { CopyEmail } from "@/components/ui/copy-email";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
+import { pageMetadata } from "@/lib/page-metadata";
 import styles from "./page.module.css";
+
+export const metadata = pageMetadata(
+  `${profile.displayName} | ${profile.title}`,
+  `${profile.fullName} builds full-stack applications focused on backend engineering and applied AI. Explore project case studies and download his resume.`,
+  "/",
+);
 
 export default function Home() {
   const [firstName, ...lastName] = profile.displayName.split(" ");

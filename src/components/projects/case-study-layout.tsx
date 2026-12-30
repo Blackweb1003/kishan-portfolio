@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ActionLink } from "@/components/ui/action-link";
 import type { Project } from "@/content/projects";
 import { ArchitectureDiagram } from "./architecture-diagram";
 import { BackToWorkLink } from "./back-to-work-link";
+import { ProjectScreenshot } from "./project-screenshot";
 import styles from "./case-study.module.css";
 
 export function CaseStudyLayout({ project }: { project: Project }) {
@@ -31,9 +31,9 @@ export function CaseStudyLayout({ project }: { project: Project }) {
               {(repository || demo) && (
                 <div className={styles.projectLinks}>
                   {repository && (
-                    <ActionLink href={repository}>View source <span aria-hidden="true">↗</span></ActionLink>
+                    <ActionLink href={repository} accessibleLabel={`View source for ${title} on GitHub`}>View source <span aria-hidden="true">↗</span></ActionLink>
                   )}
-                  {demo && <ActionLink href={demo}>Open demo <span aria-hidden="true">↗</span></ActionLink>}
+                  {demo && <ActionLink href={demo} accessibleLabel={`Open demo for ${title}`}>Open demo <span aria-hidden="true">↗</span></ActionLink>}
                 </div>
               )}
               {source === "private" && <p>Private source</p>}
@@ -103,7 +103,7 @@ export function CaseStudyLayout({ project }: { project: Project }) {
                 {gallery.map(({ src, alt, caption }) => (
                   <figure key={src}>
                     <div className={styles.screenshot}>
-                      <Image src={src} alt={alt} fill sizes="(max-width: 42rem) 100vw, (max-width: 82rem) 50vw, 584px" />
+                      <ProjectScreenshot src={src} alt={alt} sizes="(max-width: 42rem) 92vw, (max-width: 82rem) 46vw, 584px" />
                     </div>
                     <figcaption>{caption}</figcaption>
                   </figure>

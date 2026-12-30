@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-  <rect width="36" height="36" rx="6" fill="#8cc9a1" />
-  <path d="M8.5 12.5v11m6.5-11-6.5 6m2.5-2.3 4.5 7.3m4 0v-11l4.5 7 4.5-7v11" fill="none" stroke="#0a2113" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#111d16" />
+  <rect x=".75" y=".75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="#587c64" stroke-width="1.5" />
+  <path d="M6.5 9.5v13m6-13-6 7 6 6m5 0v-13l4 6 4-6v13" fill="none" stroke="#4ade80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" />
 </svg>

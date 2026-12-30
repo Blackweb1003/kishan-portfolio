@@ -1,13 +1,13 @@
-import Image from "next/image";
 import { ActionLink } from "@/components/ui/action-link";
 import type { Project } from "@/content/projects";
+import { ProjectScreenshot } from "./project-screenshot";
 import styles from "./project-card.module.css";
 
 export function ProjectCard({ project }: { project: Project }) {
   const { title, category, description, artwork, status, featured, stack, features, source, image, repository, demo } = project;
   const imageSizes = featured
-    ? "(max-width: 42rem) 100vw, (max-width: 82rem) 56vw, 664px"
-    : "(max-width: 42rem) 100vw, (max-width: 58rem) 28vw, (max-width: 82rem) 33vw, 384px";
+    ? "(max-width: 42rem) 92vw, (max-width: 82rem) 51vw, 664px"
+    : "(max-width: 42rem) 92vw, (max-width: 58rem) 26vw, (max-width: 82rem) 30vw, 384px";
 
   return (
     <article className={`${styles.card} ${featured ? styles.featured : ""}`}>
@@ -51,7 +51,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className={`${styles.artwork} ${image ? "" : styles[artwork]}`}>
         {image ? (
-          <Image className={styles.preview} src={image.src} alt={image.alt} fill sizes={imageSizes} />
+          <ProjectScreenshot {...image} className={styles.preview} sizes={imageSizes} />
         ) : (
           <div className={styles.motif} aria-hidden="true">
             <span />

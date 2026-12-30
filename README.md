@@ -1,6 +1,6 @@
 # Kishan Malkam — Developer Portfolio
 
-This repository contains Kishan Malkam’s developer portfolio. The homepage presents his background, technical skills, education, and selected projects. Project illustrations are conceptual until approved application screenshots are available. There is no custom backend, database, authentication, or environment configuration.
+This repository contains Kishan Malkam’s developer portfolio. The homepage presents his background, technical skills, education, and selected projects. Project illustrations are conceptual until approved application screenshots are available. Local setup requires no environment variables, database, or custom backend.
 
 ## Local setup
 
@@ -23,6 +23,19 @@ npm run build
 
 To serve the production build locally, stop the development server and run `npm start`.
 
+### Browser regression tests
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+The test runner builds a non-indexable production preview on port 3108. Set `PLAYWRIGHT_CHANNEL` to `chrome` or `msedge` to use an installed browser. The suite covers navigation, resume and email actions, native diagrams, reduced motion, preview indexing rules, responsive layout, and accessibility.
+
+### Indexing configuration
+
+Previews use `noindex` and omit canonical URLs and sitemap entries by default. Crawlers can read the indexing directives on HTML and downloadable assets. For an approved public release, set `PORTFOLIO_SITE_URL` to the approved HTTPS origin and `PORTFOLIO_INDEXABLE=true` **at build time**. That enables canonical URLs, the branded Open Graph image, and the sitemap. Keep both settings scoped to the approved public build.
+
 ## Stack and structure
 
 The site uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, and ESLint. Routes, shared metadata, and global CSS live in [`src/app/`](src/app/). The npm lockfile pins the dependencies installed by `npm ci`.
@@ -31,6 +44,6 @@ Edit the name, bio, degree, and contact links in [`profile.ts`](src/content/prof
 
 Edit the showcase and case studies in [`projects.ts`](src/content/projects.ts). The [Phase 5 decisions](docs/decisions.md#phase-5--technical-case-studies) record the public source evidence and optional screenshot gallery setup.
 
-Geist Sans and Geist Mono are self-hosted from `geist@1.10.0` under the [SIL Open Font License](src/app/fonts/LICENSE.txt).
+Geist Sans and Geist Mono are self-hosted Latin subsets of the variable fonts from `geist@1.10.0` under the [SIL Open Font License](src/app/fonts/LICENSE.txt).
 
 See the [implementation roadmap](PORTFOLIO_IMPLEMENTATION_ROADMAP.md) for phase scope and acceptance criteria.
