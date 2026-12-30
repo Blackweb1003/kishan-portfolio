@@ -1,6 +1,6 @@
 # Kishan Malkam — Developer Portfolio
 
-This repository contains the foundation for Kishan Malkam’s developer portfolio. The homepage is a placeholder; the visual design and project case studies will be implemented in later phases. There is no custom backend, database, authentication, or environment configuration.
+This repository contains Kishan Malkam’s developer portfolio prototype. The homepage previews the visual system and featured-work layouts; project copy and illustrations are provisional. There is no custom backend, database, authentication, or environment configuration.
 
 ## Local setup
 
@@ -26,5 +26,7 @@ To serve the production build locally, stop the development server and run `npm 
 ## Stack and structure
 
 The site uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, and ESLint. Routes, shared metadata, and global CSS live in [`src/app/`](src/app/). The npm lockfile pins the dependencies installed by `npm ci`.
+
+Geist Sans and Geist Mono are self-hosted from `geist@1.10.0` under the [SIL Open Font License](src/app/fonts/LICENSE.txt).
 
 See the [implementation roadmap](PORTFOLIO_IMPLEMENTATION_ROADMAP.md) for phase scope and acceptance criteria.

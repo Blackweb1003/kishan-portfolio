@@ -1,0 +1,77 @@
+.header {
+  border-block-end: var(--stroke) solid var(--line);
+}
+
+.inner {
+  display: grid;
+  min-block-size: 4.75rem;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.brand, .nav a, .profile {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+  transition: color var(--transition-fast) var(--ease-out);
+}
+
+.brand {
+  justify-self: start;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mark {
+  display: grid;
+  inline-size: 2.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--on-accent);
+  font-family: var(--type-mono);
+  font-size: 0.75rem;
+  letter-spacing: -0.045em;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.nav a, .profile {
+  padding-inline: var(--space-1);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.profile {
+  justify-self: end;
+  gap: 0.4rem;
+}
+
+.profile span {
+  color: var(--accent-soft);
+}
+
+.brand:is(:hover, :focus-visible),
+.nav a:is(:hover, :focus-visible),
+.profile:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+@media (max-width: 35rem) {
+  .inner {
+    min-block-size: 4.125rem;
+  }
+
+  .name {
+    display: none;
+  }
+}

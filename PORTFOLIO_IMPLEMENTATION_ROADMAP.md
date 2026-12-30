@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phase 1 complete — Phase 2 awaiting approval  
+**Status:** Phases 1 and 2 complete — Phase 3 not started  
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -94,17 +94,14 @@ This is a target structure, not a requirement to create empty folders or prematu
 
 ## 3. Design system brief
 
-| Token | Proposed starting point |
+| Area | Approved Phase 2 direction |
 |---|---|
-| Dark background | #101114 |
-| Dark surface | #1B1D23 |
-| Primary text | #F1F3F5 |
-| Accent | #78E6BC (muted mint, used sparingly) |
-| Fonts | Geist Sans for reading; JetBrains Mono or a suitable monospace fallback for code/metadata |
+| Palette | [Forest-green design tokens](docs/decisions.md#phase-2--forest-green-design-system) |
+| Fonts | Geist Sans for reading; Geist Mono for labels and metadata |
 | Layout | Narrow readable prose, wider project compositions, consistent spacing |
 | Motion | Short easing, subtle reveal, intentional hover feedback |
 
-Treat colors as starting points; verify contrast in both themes. Use clear typographic hierarchy and real content. Avoid decorative badges, gratuitous gradients, neon glows, fake terminal windows, arbitrary skill bars, stock portraits, generic grids repeated everywhere and animation that hides or delays critical content.
+The approved prototype is dark-only. Verify contrast for any future theme. Use clear typographic hierarchy and real content. Avoid decorative badges, gratuitous gradients, neon glows, fake terminal windows, arbitrary skill bars, stock portraits, generic grids repeated everywhere and animation that hides or delays critical content.
 
 ### Interaction and animation rules
 
@@ -320,7 +317,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 | Phase | Status | Commit / verification |
 |---|---|---|
 | 1 — Foundation | Complete | Clean `npm ci` (strict peer and engine checks), `npm run lint`, `npm run typecheck`, and `npm run build` passed. `npm run dev` served `/` with HTTP 200, expected metadata, and compiled Tailwind CSS. Staged diff and credential scan reviewed. |
-| 2 — Design system & approval | Not started | — |
+| 2 — Design system & approval | Complete | Owner approved the revised forest-green prototype. Lint, typecheck, and production build passed. Desktop/mobile layout, keyboard focus, reduced motion, and 200% text sizing verified. Lowest measured text contrast after the palette revision: 7.08:1. |
 | 3 — Homepage | Not started | — |
 | 4 — Project showcase | Not started | — |
 | 5 — Case studies | Not started | — |
@@ -332,7 +329,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 
 ### Decisions to confirm later
 
-- Final design after Phase 2 prototype: dark/light support, typography and visual assets.
+- Whether to add a light theme or a profile portrait beyond the approved prototype.
 - Exact public name/headline, location and availability.
 - Accurate project URLs, permission, naming/status, screenshots and evidence.
 - Approved resume PDF and contact details.
