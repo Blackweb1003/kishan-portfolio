@@ -1,6 +1,8 @@
 .card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(6rem, 12vw, 9rem);
+  grid-template-areas: "artwork" "copy";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   overflow: hidden;
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius-panel);
@@ -9,11 +11,17 @@
 
 .featured {
   grid-column: 1 / -1;
+  grid-template-areas: "copy artwork";
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-rows: 1fr;
   min-block-size: 19rem;
 }
 
 .copy {
+  display: flex;
+  min-inline-size: 0;
+  grid-area: copy;
+  flex-direction: column;
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 
@@ -42,7 +50,7 @@
 }
 
 .description {
-  max-inline-size: 34ch;
+  max-inline-size: 44ch;
   color: var(--ink-soft);
   font-size: 0.9375rem;
   line-height: 1.55;
@@ -52,11 +60,46 @@
   font-size: clamp(1rem, 1.6vw, 1.125rem);
 }
 
+.features {
+  display: grid;
+  gap: 0.25rem;
+  margin-block-start: var(--space-3);
+  padding-inline-start: 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  list-style: disc;
+}
+
+.features li::marker {
+  color: var(--accent-soft);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem var(--space-2);
+  margin-block-start: var(--space-3);
+  color: var(--ink-muted);
+  font-family: var(--type-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.projectFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-4);
+}
+
 .status {
   display: flex;
+  flex-basis: 100%;
   align-items: center;
   gap: var(--space-1);
-  margin-block-start: var(--space-4);
   color: var(--ink-muted);
   font-family: var(--type-mono);
   font-size: 0.75rem;
@@ -72,17 +115,35 @@
   content: "";
 }
 
+.demoNote {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .artwork {
   --artwork-surface: var(--art-base);
 
   position: relative;
   display: grid;
   min-inline-size: 0;
+  block-size: clamp(8rem, 13vw, 10.5rem);
+  grid-area: artwork;
   overflow: hidden;
   place-items: center;
-  border-inline-start: var(--stroke) solid var(--line);
+  border-block-end: var(--stroke) solid var(--line);
   background-color: var(--artwork-surface);
   color: var(--accent-soft);
+}
+
+.featured .artwork {
+  block-size: auto;
+  border-block-end: 0;
+  border-inline-start: var(--stroke) solid var(--line);
+}
+
+.preview {
+  object-fit: contain;
 }
 
 .clinic {
@@ -226,12 +287,71 @@
   background: currentColor;
 }
 
-@media (max-width: 42rem) {
-  .featured {
-    grid-template-columns: 1fr;
+.tracker {
+  --artwork-surface: var(--surface-raised);
+}
+
+.tracker .motif {
+  display: grid;
+  inline-size: 4.5rem;
+  gap: var(--space-1);
+}
+
+.tracker .motif span {
+  display: grid;
+  grid-template-columns: 0.5rem 1fr;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tracker .motif span::before {
+  aspect-ratio: 1;
+  border: var(--stroke) solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.tracker .motif span::after {
+  inline-size: 100%;
+  block-size: 0.125rem;
+  background: var(--art-stroke);
+  content: "";
+}
+
+.tracker .motif span:first-child::before {
+  background: currentColor;
+}
+
+.tracker .motif span:nth-child(2)::after {
+  inline-size: 80%;
+}
+
+.tracker .motif span:last-child::after {
+  inline-size: 63%;
+}
+
+@media (42rem < width <= 58rem) {
+  .card:not(.featured) {
+    grid-template-areas: "copy artwork";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr);
+    grid-template-rows: 1fr;
   }
 
-  .clinic {
+  .card:not(.featured) .artwork {
+    block-size: auto;
+    border-block-end: 0;
+    border-inline-start: var(--stroke) solid var(--line);
+  }
+}
+
+@media (max-width: 42rem) {
+  .featured {
+    grid-template-areas: "copy" "artwork";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .featured .artwork {
     min-block-size: 12rem;
     border-block-start: var(--stroke) solid var(--line);
     border-inline-start: 0;
@@ -239,11 +359,5 @@
 
   .clinic .motif {
     max-inline-size: 14rem;
-  }
-}
-
-@media (max-width: 23rem) {
-  .card:not(.featured) {
-    grid-template-columns: minmax(0, 1fr) 4.5rem;
   }
 }

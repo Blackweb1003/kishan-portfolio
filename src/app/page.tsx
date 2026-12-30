@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ActionLink } from "@/components/ui/action-link";
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
 import styles from "./page.module.css";
 
@@ -42,28 +43,10 @@ export default function Home() {
         <section id="work" className={styles.work} aria-labelledby="work-title" tabIndex={-1}>
           <div className={styles.sectionHeading}>
             <h2 id="work-title">Selected work</h2>
-            <p>Project copy is provisional. Illustrations are concepts, not screenshots.</p>
+            {projects.some((project) => !project.image) && <p>Concept illustrations stand in for application screenshots.</p>}
           </div>
           <div className={styles.projects}>
-            <ProjectCard
-              title="DentDesk"
-              category="Dental clinic software"
-              description="Multi-tenant software for dental clinic management."
-              artwork="clinic"
-              status="Under development"
-            />
-            <ProjectCard
-              title="Smart Resume Analyzer"
-              category="Applied AI"
-              description="A tool for matching resumes to job descriptions using natural language processing."
-              artwork="document"
-            />
-            <ProjectCard
-              title="MERZADO"
-              category="B2B software"
-              description="An application for handling requests for quotes between businesses."
-              artwork="exchange"
-            />
+            {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
           </div>
         </section>
 
