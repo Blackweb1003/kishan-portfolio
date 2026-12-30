@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ActionLink } from "@/components/ui/action-link";
 import type { Project } from "@/content/projects";
 import styles from "./project-card.module.css";
@@ -28,14 +27,14 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
         <div className={styles.projectFooter}>
           <p className={styles.status}>{status}{source === "private" && " · Private source"}</p>
-          <Link
+          {/* Native navigation opts into the browser's cross-document view transition. */}
+          <a
             className={styles.caseLink}
             href={`/projects/${project.slug}`}
-            prefetch={false}
             aria-label={`Read case study: ${title}`}
           >
             Read case study <span aria-hidden="true">→</span>
-          </Link>
+          </a>
           {repository && (
             <ActionLink href={repository} accessibleLabel={`View source for ${title} on GitHub`}>
               View source <span aria-hidden="true">↗</span>

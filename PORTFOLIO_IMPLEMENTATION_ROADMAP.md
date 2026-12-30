@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phases 1–5 complete — Phase 6 not started  
+**Status:** Phases 1–6 complete — Phase 7 not started\
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -322,7 +322,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 | 3 — Homepage | Complete | Lint, typecheck, and production build passed. Chromium verified keyboard focus and anchor navigation, mobile touch targets, reduced-motion readability, and layouts from 320 to 1440 px. Both supplied profile links launched correctly; GitHub returned HTTP 200 and LinkedIn returned HTTP 999 in the verification environment. The existing project showcase was preserved for Phase 4. |
 | 4 — Project showcase | Complete | Lint, typecheck, and production build passed. Chromium verified layout from 320 to 1440 px and visible keyboard focus on source links. All three public repository pages returned HTTP 200 without sign-in. DentDesk has no source or demo link. Both image layouts loaded an optimized test image; the temporary fixture was removed. Approved screenshots for all four projects are pending Phase 7. |
 | 5 — Case studies | Complete | Lint, typecheck, and production build passed. All four prerendered slugs returned HTTP 200 on direct load and refresh with unique metadata. Unknown slugs returned a noindex HTTP 404 with a working recovery link. Chromium verified 320–1440 px layouts, labeled diagrams, keyboard focus on return to Selected Work, and HTTP 200 for all three public source links. The optional gallery loaded an optimized test image; the fixture was removed. DentDesk shows approved scope only. Screenshots remain pending Phase 7. |
-| 6 — Motion & accessibility | Not started | — |
+| 6 — Motion & accessibility | Complete | Lint, typecheck, and production build passed. Chrome verified the home page and all four case studies at 320–1440 px, plus keyboard and touch flows, reduced motion, and navigation with JavaScript disabled. Edge confirmed cross-document transitions and return focus. Axe found zero WCAG A/AA violations on the five desktop pages and the tested mobile case study. The production run had zero unexpected browser errors or failed requests. See [Phase 6 verification](docs/decisions.md#phase-6--motion-and-accessible-interactions) for performance measurements. |
 | 7 — Content & contact | Not started | — |
 | 8 — QA & optimization | Not started | — |
 | 9 — Deployment | Not started | — |

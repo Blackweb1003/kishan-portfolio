@@ -111,7 +111,8 @@ body {
   font-size: 0.9375rem;
   font-weight: 550;
   transition: background-color var(--transition-fast) var(--ease-out),
-    border-color var(--transition-fast) var(--ease-out);
+    border-color var(--transition-fast) var(--ease-out),
+    translate var(--transition-fast) var(--ease-out);
 }
 
 .action-link:is(:hover, :focus-visible) {
@@ -130,20 +131,65 @@ body {
   background: var(--accent-hover);
 }
 
-.action-link__arrow {
-  transition: transform var(--transition-fast) var(--ease-out);
+.action-link:active {
+  background: color-mix(in srgb, var(--surface-raised), var(--accent-soft) 12%);
 }
 
-.action-link:is(:hover, :focus-visible) .action-link__arrow {
-  transform: translateY(2px);
+.action-link--primary:active {
+  background: color-mix(in srgb, var(--accent), var(--on-accent) 12%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action-link:active {
+    translate: 0 1px;
+  }
+
+  .action-link > [aria-hidden="true"] {
+    transition: translate var(--transition-fast) var(--ease-out);
+  }
+
+  .action-link:is(:hover, :focus-visible) > [aria-hidden="true"] {
+    translate: 2px -2px;
+  }
+
+  .action-link:is(:hover, :focus-visible) > .action-link__arrow {
+    translate: 0 2px;
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-reveal {
+      animation: section-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+
+    :is(:target, :focus-within) > .section-reveal,
+    :is(:target, :focus-within) > div > .section-reveal {
+      animation: none;
+    }
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition-fast: 0ms;
   }
+}
 
-  .action-link:is(:hover, :focus-visible) .action-link__arrow {
-    transform: none;
-  }
+@keyframes section-enter {
+  from { opacity: 0.85; translate: 0 0.375rem; }
+  to { opacity: 1; translate: 0; }
 }

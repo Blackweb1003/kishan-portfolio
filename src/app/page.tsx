@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { ProjectCard } from "@/components/projects/project-card";
+import { HeroBlueprint } from "@/components/ui/hero-blueprint";
 import { ActionLink } from "@/components/ui/action-link";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -27,22 +28,12 @@ export default function Home() {
               <ActionLink href="#contact">Get in touch</ActionLink>
             </div>
           </div>
-          <div className={styles.blueprint} aria-hidden="true">
-            <div className={styles.assembly}>
-              <span className={styles.layer} />
-              <span className={styles.layer} />
-              <span className={styles.layer}>
-                <span className={styles.tile} />
-                <span className={styles.tile} />
-                <span className={styles.tile} />
-              </span>
-            </div>
-          </div>
+          <HeroBlueprint />
         </section>
 
         <section id="work" className={styles.work} aria-labelledby="work-title" tabIndex={-1}>
           <div className={styles.sectionHeading}>
-            <h2 id="work-title">Selected work</h2>
+            <h2 id="work-title" className="section-reveal">Selected work</h2>
             {projects.some((project) => !project.image) && <p>Concept illustrations stand in for application screenshots.</p>}
           </div>
           <div className={styles.projects}>
@@ -51,7 +42,7 @@ export default function Home() {
         </section>
 
         <section id="about" className={`${styles.section} ${styles.detailSection}`} aria-labelledby="about-title" tabIndex={-1}>
-          <h2 id="about-title" className={styles.sectionTitle}>About me</h2>
+          <h2 id="about-title" className={`${styles.sectionTitle} section-reveal`}>About me</h2>
           <div className={styles.prose}>
             <p className={styles.lead}>I’m {profile.fullName}.</p>
             {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -59,7 +50,7 @@ export default function Home() {
         </section>
 
         <section id="skills" className={styles.section} aria-labelledby="skills-title" tabIndex={-1}>
-          <h2 id="skills-title" className={styles.sectionTitle}>Technical skills</h2>
+          <h2 id="skills-title" className={`${styles.sectionTitle} section-reveal`}>Technical skills</h2>
           <div className={styles.skillGrid}>
             {skillGroups.map(({ category, skills }) => (
               <div key={category} className={styles.skillGroup}>
@@ -73,7 +64,7 @@ export default function Home() {
         </section>
 
         <section className={`${styles.section} ${styles.detailSection}`} aria-labelledby="education-title">
-          <h2 id="education-title" className={styles.sectionTitle}>Education</h2>
+          <h2 id="education-title" className={`${styles.sectionTitle} section-reveal`}>Education</h2>
           <div className={styles.education}>
             <h3>{profile.education.degree}</h3>
             <p>{profile.education.college}</p>
@@ -84,7 +75,7 @@ export default function Home() {
         </section>
 
         <section id="contact" className={`${styles.section} ${styles.detailSection}`} aria-labelledby="contact-title" tabIndex={-1}>
-          <h2 id="contact-title" className={styles.sectionTitle}>Contact</h2>
+          <h2 id="contact-title" className={`${styles.sectionTitle} section-reveal`}>Contact</h2>
           <div>
             <p className={styles.contactCopy}>For recruiting inquiries or technical conversations, reach out on LinkedIn.</p>
             <div className={styles.contactLinks}>

@@ -51,109 +51,6 @@
   margin-block-start: var(--space-5);
 }
 
-.blueprint {
-  --blueprint-grid: color-mix(in srgb, var(--line) 68%, var(--art-base));
-
-  position: relative;
-  display: grid;
-  aspect-ratio: 1.16;
-  overflow: hidden;
-  place-items: center;
-  border: var(--stroke) solid var(--line);
-  border-radius: var(--radius-panel);
-  background-color: var(--art-base);
-  background-image: linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
-  background-position: center;
-  background-size: 1.75rem 1.75rem;
-}
-
-.blueprint::before,
-.blueprint::after {
-  position: absolute;
-  inline-size: 1.25rem;
-  aspect-ratio: 1;
-  border: var(--stroke) solid var(--art-stroke);
-  content: "";
-}
-
-.blueprint::before {
-  inset: var(--space-3) auto auto var(--space-3);
-  border-width: 1px 0 0 1px;
-}
-
-.blueprint::after {
-  inset: auto var(--space-3) var(--space-3) auto;
-  border-width: 0 1px 1px 0;
-}
-
-.assembly {
-  position: relative;
-  inline-size: 48%;
-  aspect-ratio: 1;
-  isolation: isolate;
-}
-
-.layer {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--art-stroke);
-  border-radius: 0.3rem;
-  background: var(--surface-raised);
-  box-shadow: 0.42rem 0.42rem 0 var(--canvas);
-  transform: translateY(30%) rotateX(56deg) rotateZ(-44deg);
-}
-
-.layer::before {
-  position: absolute;
-  inset: 8%;
-  border: 1px solid currentColor;
-  color: var(--art-stroke);
-  content: "";
-}
-
-.layer:nth-child(2) {
-  border-color: color-mix(in srgb, var(--art-stroke), var(--art-highlight));
-  background: color-mix(in srgb, var(--surface-raised), var(--accent-soft) 10%);
-  transform: rotateX(56deg) rotateZ(-44deg);
-}
-
-.layer:nth-child(3) {
-  border-color: var(--art-highlight);
-  background: color-mix(in srgb, var(--surface-raised), var(--accent-soft) 20%);
-  transform: translateY(-30%) rotateX(56deg) rotateZ(-44deg);
-}
-
-.layer:nth-child(3)::before {
-  color: var(--art-highlight);
-  background-image: linear-gradient(var(--art-detail) 1px, transparent 1px),
-    linear-gradient(90deg, var(--art-detail) 1px, transparent 1px);
-  background-size: 16.666% 16.666%;
-}
-
-.tile {
-  position: absolute;
-  inline-size: 19%;
-  aspect-ratio: 1;
-  border: 1px solid var(--accent-soft);
-  background: var(--art-detail);
-}
-
-.tile:nth-child(1) {
-  inset: 24% auto auto 24%;
-}
-
-.tile:nth-child(2) {
-  inset: 24% 23% auto auto;
-}
-
-.tile:nth-child(3) {
-  inset: auto 23% 23% auto;
-  background: var(--art-highlight);
-}
-
 .work, .section {
   border-block-start: var(--stroke) solid var(--line);
   padding-block-start: var(--space-6);
@@ -173,6 +70,10 @@
   font-weight: 600;
   letter-spacing: var(--tracking-heading);
   line-height: 1;
+}
+
+.sectionTitle {
+  align-self: start;
 }
 
 .sectionHeading p {
@@ -327,14 +228,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .heroCopy {
-    animation: settle var(--transition-enter) var(--ease-out) both;
+  .heroCopy > :is(.role, .intro, .actions), .title > span {
+    animation: settle var(--transition-enter) var(--ease-out) backwards;
   }
+
+  .title > span:first-child { animation-delay: 45ms; }
+  .title > span:last-child { animation-delay: 85ms; }
+  .intro { animation-delay: 130ms; }
+  .actions { animation-delay: 165ms; }
+
+  .actions:focus-within { animation: none; }
 }
 
 @keyframes settle {
-  from { transform: translateY(0.5rem); }
-  to { transform: translateY(0); }
+  from { translate: 0 0.5rem; }
+  to { translate: 0; }
 }
 
 @media (max-width: 56rem) {
@@ -347,15 +255,6 @@
   .hero {
     grid-template-columns: minmax(0, 1fr);
     padding-block: var(--space-6);
-  }
-
-  .blueprint {
-    aspect-ratio: 1.5;
-    max-block-size: 25rem;
-  }
-
-  .assembly {
-    inline-size: min(41%, 14rem);
   }
 }
 

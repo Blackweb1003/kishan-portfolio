@@ -1,12 +1,21 @@
 .card {
+  --card-border: var(--line);
+  --artwork-offset: 0;
+
   display: grid;
   grid-template-areas: "artwork" "copy";
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   overflow: hidden;
-  border: var(--stroke) solid var(--line);
+  border: var(--stroke) solid var(--card-border);
   border-radius: var(--radius-panel);
   background: var(--surface);
+  transition: border-color var(--transition-fast) var(--ease-out);
+}
+
+.card:has(:focus-visible) {
+  --card-border: var(--line-strong);
+  --artwork-offset: -3px;
 }
 
 .featured {
@@ -105,6 +114,7 @@
   font-weight: 550;
   text-decoration: underline;
   text-underline-offset: 0.25em;
+  transition: color var(--transition-fast) var(--ease-out);
 }
 
 .caseLink:is(:hover, :focus-visible) {
@@ -344,6 +354,27 @@
 
 .tracker .motif span:last-child::after {
   inline-size: 63%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    --card-border: var(--line-strong);
+    --artwork-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motif, .caseLink span {
+    transition: translate var(--transition-fast) var(--ease-out);
+  }
+
+  .motif {
+    translate: 0 var(--artwork-offset);
+  }
+
+  .caseLink:is(:hover, :focus-visible) span {
+    translate: 3px 0;
+  }
 }
 
 @media (42rem < width <= 58rem) {

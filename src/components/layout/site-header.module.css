@@ -51,6 +51,18 @@
   font-weight: 500;
 }
 
+.nav a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color var(--transition-fast) var(--ease-out),
+    text-decoration-color var(--transition-fast) var(--ease-out);
+}
+
+.nav a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
 .profile {
   justify-self: end;
   gap: 0.4rem;

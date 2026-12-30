@@ -42,7 +42,7 @@ export function CaseStudyLayout({ project }: { project: Project }) {
           </header>
 
           <section className={styles.detailSection} aria-labelledby="problem-title">
-            <h2 id="problem-title">Problem and audience</h2>
+            <h2 id="problem-title" className="section-reveal">Problem and audience</h2>
             <div className={styles.sectionContent}>
               <p>{problem}</p>
               <dl className={styles.audience}>
@@ -53,15 +53,15 @@ export function CaseStudyLayout({ project }: { project: Project }) {
           </section>
 
           <section className={styles.detailSection} aria-labelledby="workflow-title">
-            <h2 id="workflow-title">Workflow</h2>
+            <h2 id="workflow-title" className="section-reveal">Workflow</h2>
             <ol className={`${styles.sectionContent} ${styles.steps}`}>
               {workflow.map((step) => <li key={step}>{step}</li>)}
             </ol>
           </section>
 
           <section className={styles.wideSection} aria-labelledby="architecture-title">
-            <h2 id="architecture-title">{source === "private" ? "Product scope" : "Technical architecture"}</h2>
-            <ArchitectureDiagram flow={flow} />
+            <h2 id="architecture-title" className="section-reveal">{source === "private" ? "Product scope" : "Technical architecture"}</h2>
+            <ArchitectureDiagram flow={flow} traceable={source === "public"} />
             {stack && (
               <div className={styles.stack}>
                 <h3>Technology stack</h3>
@@ -74,7 +74,7 @@ export function CaseStudyLayout({ project }: { project: Project }) {
 
           {decisions?.length ? (
             <section className={styles.detailSection} aria-labelledby="decisions-title">
-              <h2 id="decisions-title">Engineering trade-offs</h2>
+              <h2 id="decisions-title" className="section-reveal">Engineering trade-offs</h2>
               <div className={styles.sectionContent}>
                 {decisions.map(({ title, detail }) => (
                   <div key={title} className={styles.decision}>
@@ -87,7 +87,7 @@ export function CaseStudyLayout({ project }: { project: Project }) {
           ) : null}
 
           <section className={styles.detailSection} aria-labelledby="validation-title">
-            <h2 id="validation-title">Validation and limitations</h2>
+            <h2 id="validation-title" className="section-reveal">Validation and limitations</h2>
             <div className={styles.sectionContent}>
               <p>{validation}</p>
               <ul className={styles.limitations}>
@@ -98,7 +98,7 @@ export function CaseStudyLayout({ project }: { project: Project }) {
 
           {gallery?.length ? (
             <section className={styles.wideSection} aria-labelledby="screenshots-title">
-              <h2 id="screenshots-title">Screenshots</h2>
+              <h2 id="screenshots-title" className="section-reveal">Screenshots</h2>
               <div className={styles.gallery}>
                 {gallery.map(({ src, alt, caption }) => (
                   <figure key={src}>

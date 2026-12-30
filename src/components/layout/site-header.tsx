@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { profile } from "@/content/profile";
 import styles from "./site-header.module.css";
 
@@ -8,16 +7,15 @@ export function SiteHeader({ isHome = false }: { isHome?: boolean }) {
   return (
     <header id="top" className={styles.header} tabIndex={-1}>
       <div className={`shell ${styles.inner}`}>
-        <Link
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Native links allow cross-document view transitions. */}
+        <a
           href="/"
-          prefetch={false}
           className={styles.brand}
-          aria-label={`${profile.displayName}, home`}
           aria-current={isHome ? "page" : undefined}
         >
           <span aria-hidden="true" className={styles.mark}>KM</span>
-          <span>{profile.displayName}</span>
-        </Link>
+          <span>{profile.displayName}<span className="sr-only">, home</span></span>
+        </a>
         <nav className={styles.nav} aria-label="Primary">
           <a href={`${homePath}#work`}>Work</a>
           <a href={`${homePath}#about`}>About</a>

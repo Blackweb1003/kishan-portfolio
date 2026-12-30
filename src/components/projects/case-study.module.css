@@ -12,6 +12,7 @@
   font-weight: 550;
   text-decoration: underline;
   text-underline-offset: 0.25em;
+  transition: color var(--transition-fast) var(--ease-out);
 }
 
 .back:is(:hover, :focus-visible) {
@@ -92,6 +93,7 @@
 }
 
 .detailSection h2, .wideSection h2 {
+  align-self: start;
   font-size: clamp(1.65rem, 3.6vw, 2.8rem);
   font-weight: 600;
   letter-spacing: var(--tracking-heading);
@@ -161,6 +163,52 @@
   border: var(--stroke) solid var(--art-stroke);
   border-radius: var(--radius-control);
   background: var(--surface-raised);
+  transition: border-color var(--transition-fast) var(--ease-out);
+}
+
+.diagramControls {
+  min-inline-size: 0;
+}
+
+.diagramControls .diagramStep {
+  padding: 0;
+}
+
+.diagramOption {
+  display: block;
+  block-size: 100%;
+  padding: var(--space-3);
+  cursor: pointer;
+}
+
+.diagramOptionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.diagramOption input {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.diagramStep:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.diagramStep:has(input:focus-visible) input:focus-visible {
+  outline: none;
+}
+
+.diagramStep:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.diagramStep:has(input:checked) + .diagramStep {
+  border-style: dashed;
 }
 
 .diagramStep strong {
@@ -171,13 +219,14 @@
   overflow-wrap: anywhere;
 }
 
-.diagramStep p, .diagramNote {
+.diagramDetail, .diagramNote {
   color: var(--ink-soft);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
 
-.diagramStep p {
+.diagramDetail {
+  display: block;
   margin-block-start: var(--space-1);
 }
 
@@ -198,6 +247,27 @@
   font-size: 1.25rem;
   rotate: 90deg;
   translate: -50% 0;
+}
+
+.diagramStep:has(input:checked) > .connector {
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .diagramStep:has(.diagramOption:hover) {
+    background: color-mix(in srgb, var(--surface-raised), var(--accent-soft) 5%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagramStep:has(input:checked) > .connector {
+    animation: follow-flow var(--transition-enter) var(--ease-out) both;
+  }
+}
+
+@keyframes follow-flow {
+  from { opacity: 0.55; transform: translateX(-4px); }
+  to { opacity: 1; transform: none; }
 }
 
 .stack {
