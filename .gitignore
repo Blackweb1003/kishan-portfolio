@@ -1,0 +1,22 @@
+# Dependencies and build output
+/node_modules/
+/.next/
+/out/
+/build/
+/coverage/
+
+# Generated TypeScript files
+*.tsbuildinfo
+/next-env.d.ts
+
+# Environment files and private keys
+.env
+.env.*
+*.pem
+*.key
+
+# Local tooling and OS files
+npm-debug.log*
+/.vercel/
+.DS_Store
+Thumbs.db
