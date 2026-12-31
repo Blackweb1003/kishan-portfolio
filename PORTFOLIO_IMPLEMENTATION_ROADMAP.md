@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phases 1–8, 8A, and 8B complete.\
+**Status:** Phases 1–8, 8A, and 8B complete. Phase 9A adds GitHub and CI. Phase 9B is pending.\
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -311,10 +311,19 @@ Do not add a blog, project search, dashboard, testimonials, counters or contact 
 ### Phase 9 — GitHub and controlled deployment
 **Goal:** get a verified preview, then publish only with approval.
 
-- Confirm repository name, remote ownership, visibility and branch. Never overwrite an existing remote.
-- Document exact setup, approved public indexing configuration, content editing and verification commands.
-- Review Git diff, commit history and ignore rules; scan for secrets and personal records.
-- With owner approval, push to the selected GitHub repo. Deploy a preview using Vercel or another approved host. Check deployed routes, images, links and metadata.
+#### Phase 9A — GitHub repository and CI
+
+- Audit the worktree, complete reachable history, Git metadata and approved evidence. Confirm the proposed public `Blackweb1003/kishan-portfolio` repository, name availability and authenticated access before creating it or pushing.
+- Establish `main` for production, `develop` for integration and preview, and `feature/*` for individual changes. Obtain owner approval before renaming `master` or changing the remote, and explicit approval before public repository creation or any push.
+- Run lockfile installation, ESLint, TypeScript, a non-indexable production build, Playwright regressions and axe accessibility checks in GitHub Actions. Document the pull request workflow, verify the live check context and confirm branch protection support before enabling the rules for `main` and `develop`.
+
+**Acceptance:** local checks and the publication audit are recorded, and the approved public GitHub repository has the expected branches and verified required CI check. Vercel setup belongs to Phase 9B.
+
+**Commit:** `ci: configure portfolio continuous integration`
+
+#### Phase 9B — Vercel preview and controlled deployment
+
+- Connect the approved GitHub repository to Vercel after Phase 9A. Document setup and approved indexing settings. Verify the non-indexable preview's routes, images, links and metadata.
 - Owner reviews the preview on phone and desktop. Confirm public content, resume, audience and optional custom domain before making it public or sharing with employers.
 - Record deployed URL, commit and test results. Recheck external demos and rollback options.
 
@@ -358,7 +367,8 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 | 8 — QA & optimization | Complete | Clean install, lint, typecheck, production build, and public SEO smoke checks passed. All 21 Playwright tests passed in Chrome and Edge. Axe reported zero violations in the tested checks. Paired production measurements recorded smaller font and JavaScript payloads with stable homepage paint and layout shift. See [Phase 8 verification](docs/decisions.md#phase-8--seo-performance-and-regression-testing). |
 | 8A — Project showcase expansion | Complete | Lint, typecheck, and production build passed. All 37 Playwright tests passed in both Chrome and Edge across the nine case studies and homepage. Axe reported zero violations in the tested checks. Five deployments returned HTTP 200 without sign-in. The local opt-in build produced ten sitemap entries. See [Phase 8A verification](docs/decisions.md#phase-8a--project-showcase-expansion). |
 | 8B — Final polish | Complete | Clean installs, lint, typecheck, production builds, and preview and opt-in SEO checks passed. Chrome and Edge each passed all 38 Playwright tests. Axe reported zero violations at 320 and 1440 px. All five public demos returned HTTP 200. Desktop and mobile visual review and paired performance measurements are recorded in the [Phase 8B decisions](docs/decisions.md#phase-8b--final-visual-interaction-and-performance-polish). |
-| 9 — Deployment | Not started | — |
+| 9A — GitHub and CI | CI configured | Clean lockfile install, lint, typecheck, production build, workflow validation and all 38 Playwright tests passed locally. See the [Phase 9A decisions](docs/decisions.md#phase-9a--github-repository-and-ci) and [GitHub Actions runs](https://github.com/Blackweb1003/kishan-portfolio/actions/workflows/ci.yml). |
+| 9B — Vercel preview and deployment | Not started | — |
 | 10 — Maintenance | Pending release | — |
 
 ### Decisions to confirm later

@@ -158,3 +158,22 @@ Phase 8A (`549ffa872ea528d0d2b418f6469f35994a048ab1`) and Phase 8B ran as loopba
 - Paint timing ranges overlapped in all four profiles. Median startup long tasks stayed at zero on desktop and one on mobile. These local lab samples cover two routes. Real-device field measurements and CDN performance remain unmeasured.
 - The homepage transferred 137,417 → 137,685 encoded JavaScript bytes, and RoomSync transferred 136,735 → 137,382 bytes. CSS rose from 8,465 to 9,343 encoded bytes on both routes. Both continued to transfer 81,560 font bytes.
 - Total compressed project images were equal at the sampled widths after scrolling. The homepage transferred 7,842 bytes on desktop and 21,200 bytes on mobile. RoomSync transferred 17,218 bytes on desktop and 20,956 bytes on mobile. On mobile, Chrome fetched both homepage previews within its native lazy-load threshold during startup, so initial image transfer increased from 8,708 to 21,200 bytes. RoomSync fetched its mobile gallery images during scrolling.
+
+## Phase 9A — GitHub repository and CI
+
+### Publication audit
+
+- Phase 9A started on a clean `master` at `1c920ae36eb29471c9d9915336693ddad422c97d`, with ten reachable commits, one branch and no remotes. Reviewed the worktree, the 154 unique blobs in the original reachable history, commit metadata, historical URLs and ignore rules. Credential-pattern scans found no matches. No environment files, private keys, package-registry credentials, databases, archives or generated output were tracked. The supplied evidence archive and the Phase 8B QA working files are outside this repository.
+- The approved professional profile and public contact email appear in portfolio content and history. The same email appears as both author and committer in the original ten commits. The approved resume includes public contact and profile links, location, education, grades, languages and availability. It contains no phone number and includes a Content Credentials provenance attachment. Its SHA-256 remains `d3ccf57c5c1558f09a2a83811ada41aa3adc5a758684d60dae727cafcb394f06`.
+- Reviewed all ten approved screenshots and checked for embedded image metadata. The captures show demo data with no visible account credentials or personal records. Case studies for projects with private source use approved technical summaries and screenshots where available. DentDesk shows its approved product scope and development status. The history contains no private source URLs or raw project evidence archives.
+- The stored GitHub credential authenticated as `Blackweb1003`. The signed-in lookup of `Blackweb1003/kishan-portfolio` returned HTTP 404 before setup. The owner explicitly approved creating the public repository, pushing the audited history and CI commit, renaming `master` to `main`, creating `develop`, and setting `origin`.
+
+### CI and branch workflow
+
+- `Portfolio checks` is the single proposed required GitHub Actions check. It runs for pull requests and pushes to `main` and `develop` on Ubuntu with Node.js 24, an `npm ci` lockfile install, ESLint, TypeScript, and a production build using preview indexing settings. The browser step runs the full Playwright suite against that build, including axe WCAG A/AA checks. Actions are pinned to release commits, and the workflow uses read-only repository permissions.
+- `main` is for production, `develop` is for integration and preview, and `feature/*` pull requests target `develop`. GitHub supports branch protection for public repositories on GitHub Free. Verify the successful `Portfolio checks` context from GitHub Actions before requiring it and pull requests to merge into either branch. The [README](../README.md#branches-pull-requests-and-ci) documents the workflow and the future Vercel handoff.
+
+### Local verification
+
+- In an isolated Windows checkout, Node.js 24.15.0 and npm 11.12.1 passed `npm ci --offline --strict-peer-deps --engine-strict`, ESLint, TypeScript, and the production build. The build prerendered all nine case studies. Actionlint 1.7.12 passed for `.github/workflows/ci.yml`.
+- Chromium 161.0.8219.4 passed all 38 Playwright tests using the CI build with one worker. Axe reported zero violations on the ten pages at 320 and 1440 CSS pixels. Preview noindex headers and the empty sitemap passed, and the local build-and-serve path passed a separate preview smoke test. The diff leaves application code, evidence, the approved resume, the dependency lockfile and the preview indexing configuration intact.

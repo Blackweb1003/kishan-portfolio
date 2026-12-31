@@ -32,6 +32,23 @@ npm run test:e2e
 
 The test runner builds a non-indexable production preview on port 3108. Set `PLAYWRIGHT_CHANNEL` to `chrome` or `msedge` to use an installed browser. The suite covers navigation, resume and email actions, native diagrams, reduced motion, preview indexing rules, responsive layout, and accessibility.
 
+## Branches, pull requests, and CI
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Production and the GitHub default branch |
+| `develop` | Integration and the planned Vercel preview branch |
+| `feature/*` | Individual changes based on `develop` |
+
+1. Branch from `develop` for a change and open a pull request back into `develop`. Include the scope and verification results.
+2. Review the diff and wait for the `Portfolio checks` job to pass on the pull request. Use a pull request from `develop` to `main` to release. Use a merge commit for that promotion to preserve the shared branch history.
+
+[Portfolio CI](.github/workflows/ci.yml) runs on pull requests targeting `main` or `develop` and on pushes to either branch. On Ubuntu with Node.js 24, it installs from `package-lock.json`, runs ESLint and TypeScript checks, and builds with preview indexing settings. Playwright then runs the full regression suite against that build in its pinned Chromium version, including axe WCAG A/AA checks on the homepage and all nine case studies at 320 and 1440 CSS pixels. The job uses GitHub's read-only repository token.
+
+Initial setup requires owner approval for publication, the branch rename, and the remote. After seeding `main` and `develop` in the approved repository, confirm `main` is the default and verify that GitHub Actions reports a successful `Portfolio checks` result. Require a pull request and that exact check from GitHub Actions for both branches, apply protection to administrators, and keep force pushes and deletion disabled. Confirm the check appears in the merge box on the first pull request. GitHub supports protected branches on public repositories on GitHub Free and requires a successful check in that repository within the previous seven days. [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+
+Phase 9B will handle the Vercel connection separately. Once connected and approved, `develop` is the integration preview and `main` is the production branch. Review the preview before promoting `develop` to `main`. [Vercel deployment environments](https://vercel.com/docs/deployments/environments)
+
 ### Indexing configuration
 
 Previews use `noindex` and omit canonical URLs and sitemap entries by default. Crawlers can read the indexing directives on HTML and downloadable assets. For an approved public release, set `PORTFOLIO_SITE_URL` to the approved HTTPS origin and `PORTFOLIO_INDEXABLE=true` **at build time**. That enables canonical URLs, the branded Open Graph image, and the sitemap. Keep both settings scoped to the approved public build.
