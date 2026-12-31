@@ -1,10 +1,11 @@
 .blueprint {
   --blueprint-grid: color-mix(in srgb, var(--line) 68%, var(--art-base));
+  --plate-size: min(15vw, 14rem);
 
   position: relative;
   display: grid;
-  aspect-ratio: 1.16;
-  grid-template-rows: minmax(7.5rem, 1fr) auto;
+  min-block-size: clamp(20.25rem, 33vw, 30rem);
+  grid-template-rows: auto minmax(calc(var(--plate-size) * 1.44), 1fr) auto auto;
   overflow: hidden;
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius-panel);
@@ -12,7 +13,7 @@
   background-image: linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
   background-position: center;
-  background-size: 1.75rem 1.75rem;
+  background-size: 1.5rem 1.5rem;
 }
 
 .blueprint::before, .blueprint::after {
@@ -30,13 +31,19 @@
 }
 
 .blueprint::after {
-  inset: auto var(--space-3) var(--space-3) auto;
+  inset: auto var(--space-3) 6rem auto;
   border-width: 0 1px 1px 0;
+}
+
+.diagramLabel {
+  justify-self: start;
+  margin: var(--space-3) var(--space-3) 0 2.75rem;
+  color: var(--ink-muted);
 }
 
 .assembly {
   position: relative;
-  inline-size: 48%;
+  inline-size: var(--plate-size);
   aspect-ratio: 1;
   place-self: center;
   isolation: isolate;
@@ -53,7 +60,8 @@
   background: var(--surface-raised);
   box-shadow: 0.42rem 0.42rem 0 var(--canvas);
   transform: translate(var(--layer-x), var(--layer-y)) rotateX(56deg) rotateZ(-44deg);
-  transition: border-color var(--transition-fast) var(--ease-out);
+  transition: border-color var(--transition-fast) var(--ease-out),
+    background-color var(--transition-fast) var(--ease-out);
 }
 
 .layer::before {
@@ -107,14 +115,41 @@
   background: var(--art-highlight);
 }
 
+.connection {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 122%;
+  block-size: 30%;
+  border-inline-start: var(--stroke) dashed;
+  color: var(--art-highlight);
+  opacity: 0.62;
+  transition: color var(--transition-fast) var(--ease-out),
+    opacity var(--transition-fast) var(--ease-out);
+}
+
+.connection::before, .connection::after {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 0.375rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  translate: calc(-50% - 0.5px) 0;
+  content: "";
+}
+
+.connection::before { inset-block-start: 0; }
+.connection::after { inset-block-end: 0; }
+.request { inset-block-start: 20%; }
+.storage { inset-block-start: 50%; }
+
 .controls {
   z-index: 1;
-  display: flex;
+  display: grid;
   min-inline-size: 0;
-  flex-wrap: wrap;
-  justify-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.25rem;
-  margin: 0.25rem var(--space-1) var(--space-1);
+  margin: 0 var(--space-2);
 }
 
 .option {
@@ -128,7 +163,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding-inline: clamp(0.3rem, 1vw, 0.625rem);
+  padding-inline: 0.2rem;
   border: var(--stroke) solid transparent;
   border-radius: var(--radius-control);
   color: var(--ink-soft);
@@ -161,10 +196,41 @@
   outline-offset: -2px;
 }
 
+.descriptions {
+  display: grid;
+  min-block-size: 3.6rem;
+  align-content: center;
+  margin-inline: var(--space-2);
+  padding: 0.375rem 0.25rem;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.descriptions p {
+  display: none;
+}
+
+.blueprint:has(input[value="frontend"]:checked) [data-layer="frontend"],
+.blueprint:has(input[value="backend"]:checked) [data-layer="backend"],
+.blueprint:has(input[value="database"]:checked) [data-layer="database"] {
+  display: block;
+}
+
 .blueprint:has(input[value="frontend"]:checked) .frontend,
 .blueprint:has(input[value="backend"]:checked) .backend,
 .blueprint:has(input[value="database"]:checked) .database {
   border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--surface-raised), var(--accent-soft) 19%);
+}
+
+.blueprint:has(input[value="frontend"]:checked) .request,
+.blueprint:has(input:is([value="backend"], [value="database"]):checked) .storage {
+  border-inline-start-style: solid;
+  color: var(--accent);
+  opacity: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -176,16 +242,18 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .layer {
-    animation: separate var(--transition-enter) var(--ease-out) backwards;
-    transition: transform 260ms var(--ease-out), border-color var(--transition-fast) var(--ease-out);
+    animation: separate 360ms var(--ease-out) backwards;
+    transition: transform 220ms var(--ease-out),
+      border-color var(--transition-fast) var(--ease-out),
+      background-color var(--transition-fast) var(--ease-out);
   }
 
   .backend { animation-delay: 45ms; }
   .frontend { animation-delay: 90ms; }
 
-  .blueprint:has(input[value="frontend"]:checked) .frontend { --layer-x: -6%; }
-  .blueprint:has(input[value="backend"]:checked) .backend { --layer-x: 10%; }
-  .blueprint:has(input[value="database"]:checked) .database { --layer-x: 10%; }
+  .blueprint:has(input[value="frontend"]:checked) .frontend { --layer-x: -5%; }
+  .blueprint:has(input[value="backend"]:checked) .backend { --layer-x: 6%; }
+  .blueprint:has(input[value="database"]:checked) .database { --layer-x: 6%; }
 }
 
 @keyframes separate {
@@ -195,17 +263,11 @@
 
 @media (max-width: 48rem) {
   .blueprint {
-    aspect-ratio: 1.5;
-    max-block-size: 25rem;
+    min-block-size: 0;
+    grid-template-rows: auto minmax(clamp(8.75rem, 41vw, 13rem), 1fr) auto auto;
   }
 
   .assembly {
-    inline-size: min(35%, 14rem);
-  }
-}
-
-@media (max-width: 23rem) {
-  .assembly {
-    inline-size: 32%;
+    inline-size: min(31%, 8.75rem);
   }
 }

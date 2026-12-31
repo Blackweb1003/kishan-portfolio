@@ -17,10 +17,17 @@ test("homepage has keyboard skip navigation and working primary links", async ({
     await navigation.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(page.locator(`#${id}`)).toBeFocused();
+    await expect(navigation.getByRole("link", { name, exact: true })).toHaveAttribute("aria-current", "location");
   }
   await page.getByRole("link", { name: "Back to top" }).click();
   await expect(page).toHaveURL(/#top$/);
-  await expect(page.getByRole("banner")).toBeFocused();
+  await expect(page.locator("#top")).toBeFocused();
+  await expect(navigation.locator("[aria-current]")).toHaveCount(0);
+
+  await page.locator("#skills").evaluate((section) => section.scrollIntoView());
+  await expect(navigation.getByRole("link", { name: "Skills", exact: true })).toHaveAttribute("aria-current", "location");
+  await expect(navigation.locator("[aria-current]")).toHaveCount(1);
+  await expect(page).toHaveURL(/#top$/);
 });
 
 test("selected work gives four projects feature cards and lists five compact case studies", async ({ page }) => {
@@ -29,11 +36,27 @@ test("selected work gives four projects feature cards and lists five compact cas
   await expect(work.getByRole("article").getByRole("heading")).toHaveText([
     "DentDesk", "QueueFlow", "RoomSync", "Smart Resume Analyzer",
   ]);
-  const links = work.getByRole("region", { name: "More projects" }).getByRole("link");
+  const links = work.getByRole("region", { name: "More projects" }).getByRole("link", { name: /Read case study/ });
   const compactTitles = ["MERZADO", "OpusTracker", "SnippetVault", "FindIt", "PulseCheck"];
   await expect(links).toHaveCount(compactTitles.length);
   for (const [index, title] of compactTitles.entries()) {
     await expect(links.nth(index)).toHaveAccessibleName(`Read case study: ${title}`);
+  }
+});
+
+test("the five homepage demos expose their destinations, access requirements and Render startup notice", async ({ page }) => {
+  await page.goto("/#work");
+  const work = page.getByRole("region", { name: "Selected work" });
+  const demos = work.getByRole("link", { name: /^Live demo:/ });
+  await expect(demos).toHaveCount(5);
+  await expect(work.getByText(/Render demos may take about 30–40 seconds/)).toBeVisible();
+
+  for (const { title, demo } of projectPages) {
+    if (!demo) continue;
+    const link = work.getByRole("link", { name: `Live demo: ${title}` });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", demo.url);
+    await expect(link).toHaveAccessibleDescription(/(sign-in|account required).*30–40 seconds/i);
   }
 });
 
@@ -45,14 +68,16 @@ for (const { path, title, status, traceable, demo } of projectPages) {
     await cardLink.click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page.getByRole("navigation").getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "location");
     await expect(page.getByText(status, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: /Validation and limitations/i })).toBeVisible();
     const source = page.getByRole("link", { name: /View source/ });
-    const live = page.getByRole("link", { name: /Open live application/ });
+    const live = page.getByRole("link", { name: `Live demo: ${title}` });
     if (demo) {
       await expect(live).toHaveAttribute("href", demo.url);
       await expect(page.getByText(demo.access)).toBeVisible();
       await expect(page.getByText(/no recruiter demo account/i)).toBeVisible();
+      await expect(live).toHaveAccessibleDescription(/30–40 seconds/);
       await expect(source).toHaveCount(0);
       await expect(page.getByText("Private source", { exact: true })).toBeVisible();
     } else {

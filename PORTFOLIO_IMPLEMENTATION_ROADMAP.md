@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phases 1–8 and 8A complete.\
+**Status:** Phases 1–8, 8A, and 8B complete.\
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -295,6 +295,19 @@ Do not add a blog, project search, dashboard, testimonials, counters or contact 
 
 **Commit:** `feat: expand portfolio with five deployed projects`
 
+### Phase 8B — Final visual, interaction, and performance polish
+**Goal:** make the nine-project portfolio easy to scan and navigate while preserving the approved identity and project evidence.
+
+- Refine the forest-green editorial layout at desktop, tablet, and mobile widths. Keep DentDesk as the flagship and give screenshots, project actions, and compact rows consistent treatment.
+- Keep Work, About, Skills, and Contact visible in the sticky header. Track the active section, retain native fragment navigation, and keep the hero architecture and case-study controls usable without JavaScript or motion.
+- Show Live Demo actions for the five verified apps with sign-in boundaries and a Render startup notice. Keep PulseCheck labeled as a simulation.
+- Add the approved Node.js, Express.js, and Tailwind CSS skills. Improve the layout of About, Education, and Contact using the existing profile information and approved resume.
+- Compare local production builds with the Phase 8A baseline. Verify browser regression coverage, responsive layouts, accessibility, links, credential exposure, and the preview and opt-in indexing rules. Keep release actions in Phase 9.
+
+**Acceptance:** nine case studies, complete desktop and mobile visual review, passing production and regression checks, and a documented comparison against `549ffa8`.
+
+**Commit:** `feat: polish portfolio experience and visual quality`
+
 ### Phase 9 — GitHub and controlled deployment
 **Goal:** get a verified preview, then publish only with approval.
 
@@ -344,6 +357,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 | 7 — Content & contact | Complete | Lint, typecheck, and production build passed. Chrome verified the approved PDF view and download, email actions, and all four case studies at 320–1440 px. Axe reported zero violations in the tested WCAG A/AA checks. Approved screenshots and live demo URLs remain deferred. See [Phase 7 decisions](docs/decisions.md#phase-7--final-content-contact-and-resume). |
 | 8 — QA & optimization | Complete | Clean install, lint, typecheck, production build, and public SEO smoke checks passed. All 21 Playwright tests passed in Chrome and Edge. Axe reported zero violations in the tested checks. Paired production measurements recorded smaller font and JavaScript payloads with stable homepage paint and layout shift. See [Phase 8 verification](docs/decisions.md#phase-8--seo-performance-and-regression-testing). |
 | 8A — Project showcase expansion | Complete | Lint, typecheck, and production build passed. All 37 Playwright tests passed in both Chrome and Edge across the nine case studies and homepage. Axe reported zero violations in the tested checks. Five deployments returned HTTP 200 without sign-in. The local opt-in build produced ten sitemap entries. See [Phase 8A verification](docs/decisions.md#phase-8a--project-showcase-expansion). |
+| 8B — Final polish | Complete | Clean installs, lint, typecheck, production builds, and preview and opt-in SEO checks passed. Chrome and Edge each passed all 38 Playwright tests. Axe reported zero violations at 320 and 1440 px. All five public demos returned HTTP 200. Desktop and mobile visual review and paired performance measurements are recorded in the [Phase 8B decisions](docs/decisions.md#phase-8b--final-visual-interaction-and-performance-polish). |
 | 9 — Deployment | Not started | — |
 | 10 — Maintenance | Pending release | — |
 

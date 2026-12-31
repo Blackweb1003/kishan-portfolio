@@ -6,7 +6,9 @@ type ProjectSource =
     };
 
 type ProjectImage = { src: `/projects/${string}`; alt: string };
-type ProjectDemo = { url: `https://${string}`; access: string };
+type ProjectDemo = { url: `https://${string}`; access: string; accessSummary: string };
+
+export const demoColdStartNote = "Render demos may take about 30–40 seconds to start after inactivity.";
 
 export type ArchitectureFlow = {
   kind?: "product-scope";
@@ -33,6 +35,7 @@ export type Project = ProjectSource & {
   description: string;
   status: "Under development" | "Local setup documented" | "Local evaluation" | "Local demo documented" | "Deployed demo" | "Monitoring simulation";
   stack: readonly string[] | null;
+  summaryStack?: string;
   features?: readonly string[];
   artwork?: "clinic" | "document" | "exchange" | "tracker";
   showcase?: "flagship" | "featured";
@@ -83,8 +86,10 @@ export const projects: readonly Project[] = [
     demo: {
       url: "https://queueflow-253u.onrender.com",
       access: "The queue board is public. The staff desk requires sign-in.",
+      accessSummary: "Public board · Staff sign-in",
     },
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "Socket.IO", "Prisma", "PostgreSQL"],
+    summaryStack: "React · Express · Socket.IO",
     features: ["Public token tracking", "Staff controls for calling, completing, or skipping a turn"],
     caseStudy: {
       problem: "A service desk needs to call visitors in order while keeping the current turn and estimated wait visible to people away from the desk.",
@@ -129,8 +134,10 @@ export const projects: readonly Project[] = [
     demo: {
       url: "https://roomsync-31rw.onrender.com",
       access: "The scheduling workspace requires an existing account. Public registration is unavailable.",
+      accessSummary: "Existing account required",
     },
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "FullCalendar", "Node.js", "Express", "Zod", "Prisma", "PostgreSQL"],
+    summaryStack: "React · Express · PostgreSQL",
     features: ["Room availability and booking management", "Database-enforced conflict prevention"],
     caseStudy: {
       problem: "A shared calendar can show an apparently free room to two people at the same time. The booking system needs to reject overlapping reservations even when requests arrive together.",
@@ -173,6 +180,7 @@ export const projects: readonly Project[] = [
     source: "public",
     repository: "https://github.com/Blackweb1003/Resume-Analyzer-ATS-",
     stack: ["React", "FastAPI", "PyMuPDF", "scikit-learn", "Sentence Transformers"],
+    summaryStack: "FastAPI · scikit-learn",
     features: ["Keyword, semantic, and skill matching", "Optional contextual feedback with Google Gemini"],
     artwork: "document",
     showcase: "featured",
@@ -211,6 +219,7 @@ export const projects: readonly Project[] = [
     source: "public",
     repository: "https://github.com/Blackweb1003/b2b-rfq-marketplace",
     stack: ["React", "TypeScript", "FastAPI", "SQLAlchemy", "PostgreSQL"],
+    summaryStack: "React · FastAPI · PostgreSQL",
     features: ["Buyers manage RFQs and review quotations", "Suppliers find open RFQs and submit quotes"],
     artwork: "exchange",
     caseStudy: {
@@ -247,6 +256,7 @@ export const projects: readonly Project[] = [
     source: "public",
     repository: "https://github.com/Blackweb1003/OpusTracker",
     stack: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
+    summaryStack: "React · FastAPI · PostgreSQL",
     features: ["Search, status filters, and inline updates", "Application records scoped to each account"],
     artwork: "tracker",
     caseStudy: {
@@ -283,8 +293,10 @@ export const projects: readonly Project[] = [
     demo: {
       url: "https://snippetvault-wbgs.onrender.com",
       access: "The snippet library requires sign-in.",
+      accessSummary: "Sign-in required",
     },
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "CodeMirror", "Node.js", "Express", "Zod", "Prisma", "PostgreSQL"],
+    summaryStack: "CodeMirror · Express",
     caseStudy: {
       problem: "Reusable fragments often end up scattered across repositories and notes. SnippetVault gives developers a place to find a fragment, update it, and recover a previous version.",
       audience: "Developers maintaining a personal library of reusable code.",
@@ -326,8 +338,10 @@ export const projects: readonly Project[] = [
     demo: {
       url: "https://findit-qztx.onrender.com",
       access: "Listings are public to browse. Reporting items and submitting claims require sign-in.",
+      accessSummary: "Public listings · Sign-in to post or claim",
     },
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express", "Multer", "Sharp", "Prisma", "PostgreSQL"],
+    summaryStack: "Express · Sharp · PostgreSQL",
     caseStudy: {
       problem: "Lost and found reports can be hard to connect across posts. People also need a way to submit identifying details about an item without making their ownership evidence public.",
       audience: "People reporting lost or found items, listing authors reviewing claims, and moderators reviewing flagged listings.",
@@ -369,8 +383,10 @@ export const projects: readonly Project[] = [
     demo: {
       url: "https://pulsecheck-9pfi.onrender.com",
       access: "The simulation workspace requires sign-in.",
+      accessSummary: "Sign-in required",
     },
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Recharts", "Node.js", "Express", "Zod", "Socket.IO", "Prisma", "PostgreSQL"],
+    summaryStack: "Recharts · Socket.IO",
     caseStudy: {
       problem: "It is difficult to demonstrate an outage and its recovery on demand using a real service. PulseCheck makes that workflow visible using fictional monitors and results.",
       audience: "People exploring how monitoring dashboards represent checks, latency, and incidents.",

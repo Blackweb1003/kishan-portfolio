@@ -75,6 +75,8 @@ test("hero blueprint supports arrow keys and retains an accessible description",
   await expect(backend).toBeFocused();
   await expect(backend).toBeChecked();
   await expect(backend).toHaveAccessibleDescription("Handles requests and applies application logic.");
+  await expect(page.getByText("Handles requests and applies application logic.")).toBeVisible();
+  await expect(page.getByText("Renders the interface and sends requests.")).toBeHidden();
   await page.keyboard.press("ArrowRight");
   await expect(database).toBeChecked();
 });
@@ -112,6 +114,7 @@ test.describe("mobile with reduced motion", () => {
     await expect(hero.getByRole("radio", { name: "Backend" })).toBeChecked();
     await page.getByRole("navigation").getByRole("link", { name: "Contact" }).tap();
     await expect(page.getByRole("region", { name: "Contact" })).toBeFocused();
+    await expect(page.getByRole("navigation").getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "location");
   });
 });
 
@@ -127,6 +130,10 @@ test.describe("JavaScript disabled", () => {
     await expect(page.getByRole("link", { name: "Download resume (PDF)" })).toHaveAttribute("download", "");
     await page.getByText("Database", { exact: true }).click();
     await expect(page.getByRole("radio", { name: "Database" })).toBeChecked();
+    const work = page.getByRole("navigation").getByRole("link", { name: "Work" });
+    await work.click();
+    await expect(page.getByRole("region", { name: "Selected work" })).toBeFocused();
+    await expect.poll(() => work.evaluate((link) => getComputedStyle(link, "::after").opacity)).toBe("1");
     await page.getByRole("link", { name: "Read case study: MERZADO" }).click();
     await expect(page).toHaveURL(/\/projects\/merzado$/);
     const firstStep = page.getByRole("group", { name: "Trace the architecture flow" }).getByRole("radio").first();

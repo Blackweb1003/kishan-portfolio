@@ -74,6 +74,8 @@ for (const { path, title, screenshots } of pages) {
           ))).toBe("/_next/image");
           if (path !== "/") {
             await expect(capture.locator("xpath=ancestor::figure/figcaption")).toHaveText(/\S/);
+            await expect(capture.locator("xpath=parent::a")).toHaveAttribute("href", /^\/projects\/.+\.webp$/);
+            await expect(capture.locator("xpath=parent::a")).toHaveAttribute("target", "_blank");
           }
         }
 

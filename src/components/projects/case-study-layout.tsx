@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { ActionLink } from "@/components/ui/action-link";
-import type { Project } from "@/content/projects";
+import { demoColdStartNote, type Project } from "@/content/projects";
 import { ArchitectureDiagram } from "./architecture-diagram";
 import { BackToWorkLink } from "./back-to-work-link";
 import { ProjectScreenshot } from "./project-screenshot";
@@ -14,7 +14,7 @@ export function CaseStudyLayout({ project }: { project: Project }) {
   return (
     <>
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <SiteHeader />
+      <SiteHeader isProject />
       <main id="main-content" className={`shell ${styles.page}`} tabIndex={-1}>
         <BackToWorkLink />
         <article aria-labelledby="project-title">
@@ -34,14 +34,18 @@ export function CaseStudyLayout({ project }: { project: Project }) {
                   {repository && (
                     <ActionLink href={repository} accessibleLabel={`View source for ${title} on GitHub`}>View source <span aria-hidden="true">↗</span></ActionLink>
                   )}
-                  {demo && <ActionLink href={demo.url} accessibleLabel={`Open live application for ${title}`}>Open live application <span aria-hidden="true">↗</span></ActionLink>}
+                  {demo && (
+                    <ActionLink href={demo.url} variant="accent" accessibleLabel={`Live demo: ${title}`} describedBy="demo-access demo-startup">
+                      Live demo <span aria-hidden="true">↗</span>
+                    </ActionLink>
+                  )}
                 </div>
               )}
               {source === "private" && <p>Private source</p>}
               {demo ? (
                 <>
-                  <p>{demo.access} No recruiter demo account is available.</p>
-                  <p>Render may take a moment to start after inactivity.</p>
+                  <p id="demo-access">{demo.access} No recruiter demo account is available.</p>
+                  <p id="demo-startup">{demoColdStartNote}</p>
                 </>
               ) : <p>No public demo linked.</p>}
             </div>
@@ -87,9 +91,11 @@ export function CaseStudyLayout({ project }: { project: Project }) {
               <div className={styles.gallery}>
                 {gallery.map(({ src, alt, caption }) => (
                   <figure key={src}>
-                    <div className={styles.screenshot}>
-                      <ProjectScreenshot src={src} alt={alt} sizes="(max-width: 42rem) 92vw, (max-width: 82rem) 46vw, 584px" />
-                    </div>
+                    <a href={src} target="_blank" rel="noopener" className={styles.screenshot}>
+                      <ProjectScreenshot src={src} alt={alt} sizes="(max-width: 29.4rem) calc(100vw - 2.5rem), (max-width: 42rem) 91.5vw, (max-width: 82rem) calc(45.75vw - 0.75rem), 580px" />
+                      <span className="sr-only"> View full size in a new tab</span>
+                      <span className={styles.screenshotAction} aria-hidden="true">↗</span>
+                    </a>
                     <figcaption>{caption}</figcaption>
                   </figure>
                 ))}

@@ -21,10 +21,10 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
-  align-items: end;
-  gap: var(--space-5);
-  padding-block: clamp(2rem, 6vw, 5rem) var(--section-space);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18.5rem);
+  align-items: start;
+  gap: var(--space-4) clamp(1.75rem, 5vw, 4rem);
+  padding-block: clamp(1.5rem, 5vw, 3.75rem) clamp(2.75rem, 6vw, 5.25rem);
 }
 
 .category {
@@ -34,7 +34,7 @@
 
 .title {
   max-inline-size: 16ch;
-  font-size: clamp(2.5rem, 6.7vw, 5.5rem);
+  font-size: clamp(2.75rem, 6.7vw, 5.625rem);
   font-weight: 650;
   letter-spacing: var(--tracking-display);
   line-height: 0.96;
@@ -44,7 +44,7 @@
 
 .summary {
   max-inline-size: 46ch;
-  margin-block-start: var(--space-4);
+  margin-block-start: var(--space-3);
   color: var(--ink-soft);
   font-size: clamp(1.0625rem, 2vw, 1.375rem);
   line-height: 1.55;
@@ -53,7 +53,7 @@
 .projectStatus {
   display: grid;
   gap: var(--space-2);
-  padding: var(--space-4);
+  padding: clamp(1rem, 2.25vw, 1.5rem);
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius-panel);
   background: var(--surface);
@@ -75,6 +75,11 @@
   line-height: 1.5;
 }
 
+.projectStatus [id="demo-startup"] {
+  padding-block-start: 0.625rem;
+  border-block-start: var(--stroke) solid var(--line);
+}
+
 .projectLinks {
   display: flex;
   flex-wrap: wrap;
@@ -83,7 +88,7 @@
 
 .detailSection, .wideSection {
   border-block-start: var(--stroke) solid var(--line);
-  padding-block: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(1.75rem, 4.4vw, 3.25rem);
 }
 
 .detailSection {
@@ -300,7 +305,7 @@
 }
 
 .gallery figcaption {
-  margin-block-start: var(--space-1);
+  margin-block-start: var(--space-2);
   color: var(--ink-muted);
   font-size: 0.875rem;
   line-height: 1.5;
@@ -308,6 +313,7 @@
 
 .screenshot {
   position: relative;
+  display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: var(--stroke) solid var(--line);
@@ -317,6 +323,26 @@
 
 .screenshot img {
   object-fit: contain;
+}
+
+.screenshotAction {
+  position: absolute;
+  inset: auto var(--space-1) var(--space-1) auto;
+  display: grid;
+  inline-size: 2.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: var(--stroke) solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--canvas);
+  color: var(--accent-soft);
+  transition: color var(--transition-fast) var(--ease-out),
+    border-color var(--transition-fast) var(--ease-out);
+}
+
+.screenshot:is(:hover, :focus-visible) .screenshotAction {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .footer {

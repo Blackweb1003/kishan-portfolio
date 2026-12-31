@@ -9,6 +9,7 @@ const layers = [
 export function HeroBlueprint() {
   return (
     <div className={styles.blueprint}>
+      <div className={`label ${styles.diagramLabel}`} aria-hidden="true">Application layers</div>
       <div className={styles.assembly} aria-hidden="true">
         <div className={`${styles.layer} ${styles.database}`} />
         <div className={`${styles.layer} ${styles.backend}`} />
@@ -17,10 +18,12 @@ export function HeroBlueprint() {
           <span className={styles.tile} />
           <span className={styles.tile} />
         </div>
+        <span className={`${styles.connection} ${styles.request}`} />
+        <span className={`${styles.connection} ${styles.storage}`} />
       </div>
       <fieldset className={styles.controls}>
         <legend className="sr-only">Explore a full-stack application</legend>
-        {layers.map(({ id, label, description }) => (
+        {layers.map(({ id, label }) => (
           <label key={id} className={styles.option}>
             <input
               className="sr-only"
@@ -31,10 +34,14 @@ export function HeroBlueprint() {
               aria-describedby={`hero-layer-${id}`}
             />
             <span className={styles.control}>{label}</span>
-            <span id={`hero-layer-${id}`} hidden>{description}</span>
           </label>
         ))}
       </fieldset>
+      <div className={styles.descriptions}>
+        {layers.map(({ id, description }) => (
+          <p key={id} id={`hero-layer-${id}`} data-layer={id}>{description}</p>
+        ))}
+      </div>
     </div>
   );
 }
