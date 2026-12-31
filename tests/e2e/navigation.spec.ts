@@ -23,7 +23,21 @@ test("homepage has keyboard skip navigation and working primary links", async ({
   await expect(page.getByRole("banner")).toBeFocused();
 });
 
-for (const { path, title, status, traceable } of projectPages) {
+test("selected work gives four projects feature cards and lists five compact case studies", async ({ page }) => {
+  await page.goto("/#work");
+  const work = page.getByRole("region", { name: "Selected work" });
+  await expect(work.getByRole("article").getByRole("heading")).toHaveText([
+    "DentDesk", "QueueFlow", "RoomSync", "Smart Resume Analyzer",
+  ]);
+  const links = work.getByRole("region", { name: "More projects" }).getByRole("link");
+  const compactTitles = ["MERZADO", "OpusTracker", "SnippetVault", "FindIt", "PulseCheck"];
+  await expect(links).toHaveCount(compactTitles.length);
+  for (const [index, title] of compactTitles.entries()) {
+    await expect(links.nth(index)).toHaveAccessibleName(`Read case study: ${title}`);
+  }
+});
+
+for (const { path, title, status, traceable, demo } of projectPages) {
   test(`${title} opens from Selected Work and on direct visits`, async ({ page }) => {
     await page.goto("/");
     const cardLink = page.getByRole("link", { name: `Read case study: ${title}` });
@@ -33,15 +47,26 @@ for (const { path, title, status, traceable } of projectPages) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
     await expect(page.getByText(status, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: /Validation and limitations/i })).toBeVisible();
-    await expect(page.getByText("No public demo linked.", { exact: true })).toBeVisible();
+    const source = page.getByRole("link", { name: /View source/ });
+    const live = page.getByRole("link", { name: /Open live application/ });
+    if (demo) {
+      await expect(live).toHaveAttribute("href", demo.url);
+      await expect(page.getByText(demo.access)).toBeVisible();
+      await expect(page.getByText(/no recruiter demo account/i)).toBeVisible();
+      await expect(source).toHaveCount(0);
+      await expect(page.getByText("Private source", { exact: true })).toBeVisible();
+    } else {
+      await expect(live).toHaveCount(0);
+      await expect(page.getByText("No public demo linked.", { exact: true })).toBeVisible();
+    }
 
     if (traceable) {
-      await expect(page.getByRole("link", { name: /View source/ })).toHaveAttribute("href", /^https:\/\/github\.com\//);
+      if (!demo) await expect(source).toHaveAttribute("href", /^https:\/\/github\.com\//);
       await expect(page.getByRole("heading", { name: "Technical architecture" })).toBeVisible();
     } else {
       await expect(page.getByText("Private source", { exact: true })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Product scope" })).toBeVisible();
-      await expect(page.getByRole("link", { name: /View source|Open demo/ })).toHaveCount(0);
+      await expect(source).toHaveCount(0);
       await expect(page.getByRole("radio")).toHaveCount(0);
     }
 

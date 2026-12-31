@@ -110,6 +110,13 @@
   line-height: 1.65;
 }
 
+.evidenceNote {
+  margin-block-start: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .audience dt, .decision h3, .stack h3 {
   color: var(--ink);
   font-weight: 600;
@@ -301,7 +308,7 @@
 
 .screenshot {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: var(--stroke) solid var(--line);
   border-radius: var(--radius-panel);

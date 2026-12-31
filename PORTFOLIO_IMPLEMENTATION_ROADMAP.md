@@ -1,7 +1,7 @@
 # Kishan Malkam — Developer Portfolio
 ## Implementation roadmap and engineering brief
 
-**Status:** Phases 1–8 complete.\
+**Status:** Phases 1–8 and 8A complete.\
 **Owner:** Kishan Narendra Malkam  
 **Working directory:** `Kishan-Portfolio/` (the folder opened in VS Code)
 
@@ -132,8 +132,13 @@ Prioritize skills Kishan can defend: Python, FastAPI, REST APIs, SQLAlchemy, Pyd
 |---|---|---|
 | Flagship | DentDesk — multi-tenant dental clinic SaaS, under development/validation | Accurate development status, approved screenshots with synthetic data, permitted repository/demo URL, documented architecture and test results |
 | Featured | Smart Resume Analyzer — AI/NLP resume matching | Source/demo URL, actual sample output with dummy resume, matching methodology and limitations |
-| Featured | MERZADO — B2B RFQ application | Exact naming, repo/demo URL, buyer/supplier workflow screenshots and API architecture |
-| Featured | OpusTracker — job application tracker | Repo/demo URL, actual dashboard and authentication/data-isolation details |
+| Featured | QueueFlow — service desk and public queue board | Approved screenshots and architecture, verified deployment, staff sign-in |
+| Featured | RoomSync — shared room scheduling | Approved screenshots and architecture, verified deployment, existing account required |
+| Compact | MERZADO — B2B RFQ application | Exact naming, repo/demo URL, buyer/supplier workflow screenshots and API architecture |
+| Compact | OpusTracker — job application tracker | Repo/demo URL, actual dashboard and authentication/data-isolation details |
+| Compact | SnippetVault — personal code library | Approved screenshots and architecture, verified deployment, sign-in required |
+| Compact | FindIt — lost-and-found portal | Approved screenshots and architecture, verified deployment, sign-in required for reports and claims |
+| Compact | PulseCheck — monitoring simulation | Approved screenshots and architecture, verified deployment, sign-in required, fictional on-demand checks |
 | Optional | Blog Management API or MindMate | Include only if useful and supported by code/evidence |
 
 A project does not require a deployed demo to be listed. Link source or documentation where available and explicitly state when a demo is unavailable. Use the actual development status. Never claim DentDesk is commercially live or publish real patient records. Do not expose secrets, local credentials, private repository contents, genuine billing records or personal application data.
@@ -154,7 +159,7 @@ Each featured project should have:
 
 - Lightweight top navigation: name/wordmark, Work, About, Contact and optional theme control.
 - Hero: concise introduction, role, focused value proposition, View Work / Contact links and approved resume link when available.
-- Selected work: flagship case study followed by two or three smaller projects. Use authentic screenshot/diagram previews, varying composition where useful.
+- Selected work: DentDesk as the flagship, followed by QueueFlow, RoomSync, and Smart Resume Analyzer. List the other five projects in a compact section. Use approved captures and clearly labeled concept illustrations.
 - About: concise background and engineering interests.
 - Technical skills: grouped by domain, not percentage ratings.
 - Education: one concise degree entry.
@@ -277,6 +282,19 @@ Do not add a blog, project search, dashboard, testimonials, counters or contact 
 
 **Commit:** `test: verify portfolio release readiness`
 
+### Phase 8A — Project showcase expansion
+**Goal:** expand the showcase and case-study inventory from four projects to nine using the owner-approved technical documentation and screenshots.
+
+- Give DentDesk the flagship position and feature QueueFlow, RoomSync, and Smart Resume Analyzer. Present the remaining five as a concise list using the existing forest-green system.
+- Add case studies for QueueFlow, RoomSync, SnippetVault, FindIt, and PulseCheck in the shared typed content model. Attribute private-source architecture and reported verification to the owner’s documentation. Describe PulseCheck as a monitoring simulation with fictional, on-demand checks.
+- Publish only reviewed screenshot exports. Optimize them through the existing responsive, lazy-loaded image component. Keep evidence reports and private repository URLs out of the portfolio.
+- Verify public links without signing in and allow time for Render startup. Describe sign-in boundaries and the absence of recruiter demo accounts. Keep the original four projects’ deferred assets and disclosure limits.
+- Verify all nine routes, preview and opt-in indexing behavior, metadata, responsive images, accessibility, and contact and resume regressions. Keep the portfolio local for this phase.
+
+**Acceptance:** four featured projects and five compact listings, nine case studies with valid metadata and routing, verified links and access labels for the five deployed projects, safe screenshots, and passing local build and regression checks. Record verification results and limitations before committing.
+
+**Commit:** `feat: expand portfolio with five deployed projects`
+
 ### Phase 9 — GitHub and controlled deployment
 **Goal:** get a verified preview, then publish only with approval.
 
@@ -325,6 +343,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 | 6 — Motion & accessibility | Complete | Lint, typecheck, and production build passed. Chrome verified the home page and all four case studies at 320–1440 px, plus keyboard and touch flows, reduced motion, and navigation with JavaScript disabled. Edge confirmed cross-document transitions and return focus. Axe found zero WCAG A/AA violations on the five desktop pages and the tested mobile case study. The production run had zero unexpected browser errors or failed requests. See [Phase 6 verification](docs/decisions.md#phase-6--motion-and-accessible-interactions) for performance measurements. |
 | 7 — Content & contact | Complete | Lint, typecheck, and production build passed. Chrome verified the approved PDF view and download, email actions, and all four case studies at 320–1440 px. Axe reported zero violations in the tested WCAG A/AA checks. Approved screenshots and live demo URLs remain deferred. See [Phase 7 decisions](docs/decisions.md#phase-7--final-content-contact-and-resume). |
 | 8 — QA & optimization | Complete | Clean install, lint, typecheck, production build, and public SEO smoke checks passed. All 21 Playwright tests passed in Chrome and Edge. Axe reported zero violations in the tested checks. Paired production measurements recorded smaller font and JavaScript payloads with stable homepage paint and layout shift. See [Phase 8 verification](docs/decisions.md#phase-8--seo-performance-and-regression-testing). |
+| 8A — Project showcase expansion | Complete | Lint, typecheck, and production build passed. All 37 Playwright tests passed in both Chrome and Edge across the nine case studies and homepage. Axe reported zero violations in the tested checks. Five deployments returned HTTP 200 without sign-in. The local opt-in build produced ten sitemap entries. See [Phase 8A verification](docs/decisions.md#phase-8a--project-showcase-expansion). |
 | 9 — Deployment | Not started | — |
 | 10 — Maintenance | Pending release | — |
 
@@ -332,7 +351,7 @@ If a test/tool is unavailable, disclose it; do not silently report success. Do n
 
 - Whether to add a light theme or a profile portrait beyond the approved prototype.
 - Public location and job-search availability.
-- Approved screenshots using synthetic data, any future demo URLs, and owner-confirmed contributions or independently verified results for case studies.
+- Approved screenshots using synthetic data and live demo URLs for the original four projects. Owner-confirmed contributions and independently verified results for case studies where available.
 - GitHub remote, public audience, domain and deployment provider.
 
 Phase 1 does not depend on these decisions. Do not ask for all of them at once; resolve them when required.

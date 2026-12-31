@@ -1,6 +1,6 @@
 # Kishan Malkam — Developer Portfolio
 
-This repository contains Kishan Malkam’s developer portfolio. The homepage presents his background, technical skills, education, and selected projects. Project illustrations are conceptual until approved application screenshots are available. Local setup requires no environment variables, database, or custom backend.
+This repository contains Kishan Malkam’s developer portfolio. The homepage presents his background, technical skills, education, and nine project case studies. Five case studies include captures from deployed applications. The original projects use concept illustrations where a preview is shown. Local setup requires no environment variables, database, or custom backend.
 
 ## Local setup
 
@@ -42,7 +42,7 @@ The site uses the Next.js App Router, React, strict TypeScript, Tailwind CSS, an
 
 Edit the name, bio, degree, and contact links in [`profile.ts`](src/content/profile.ts) and the categorized skills in [`skills.ts`](src/content/skills.ts).
 
-Edit the showcase and case studies in [`projects.ts`](src/content/projects.ts). The [Phase 5 decisions](docs/decisions.md#phase-5--technical-case-studies) record the public source evidence and optional screenshot gallery setup.
+Edit the showcase and case studies in [`projects.ts`](src/content/projects.ts). The project inventory also drives static routes and the opt-in sitemap. Set `showcase` to `"flagship"` or `"featured"` to place a project in the feature grid. Add approved screenshots to `public/projects/` with alt text and captions in `caseStudy.gallery`. The first gallery image also serves as the featured card preview by default. Use `demo.url` and `demo.access` for a verified live destination and its sign-in requirements. See the [Phase 8A decisions](docs/decisions.md#phase-8a--project-showcase-expansion) for verification and disclosure details.
 
 Geist Sans and Geist Mono are self-hosted Latin subsets of the variable fonts from `geist@1.10.0` under the [SIL Open Font License](src/app/fonts/LICENSE.txt).
 

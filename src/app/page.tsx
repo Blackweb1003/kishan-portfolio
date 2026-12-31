@@ -11,12 +11,14 @@ import styles from "./page.module.css";
 
 export const metadata = pageMetadata(
   `${profile.displayName} | ${profile.title}`,
-  `${profile.fullName} builds full-stack applications focused on backend engineering and applied AI. Explore project case studies and download his resume.`,
+  `${profile.fullName} builds full-stack applications focused on backend engineering and applied AI. Explore ${projects.length} project case studies and download his resume.`,
   "/",
 );
 
 export default function Home() {
   const [firstName, ...lastName] = profile.displayName.split(" ");
+  const featured = projects.filter((project) => project.showcase);
+  const additional = projects.filter((project) => !project.showcase);
 
   return (
     <>
@@ -43,11 +45,25 @@ export default function Home() {
         <section id="work" className={styles.work} aria-labelledby="work-title" tabIndex={-1}>
           <div className={styles.sectionHeading}>
             <h2 id="work-title" className="section-reveal">Selected work</h2>
-            {projects.some((project) => !project.image) && <p>Concept illustrations stand in for application screenshots.</p>}
           </div>
           <div className={styles.projects}>
-            {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+            {featured.map((project) => <ProjectCard key={project.slug} project={project} />)}
           </div>
+          <section className={styles.additionalWork} aria-labelledby="additional-work-title">
+            <h3 id="additional-work-title">More projects</h3>
+            <ul role="list" className={styles.projectList}>
+              {additional.map(({ slug, title, description }) => (
+                <li key={slug}>
+                  <h4>
+                    <a href={`/projects/${slug}`} aria-label={`Read case study: ${title}`}>
+                      {title} <span aria-hidden="true">→</span>
+                    </a>
+                  </h4>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </section>
 
         <section id="about" className={`${styles.section} ${styles.detailSection}`} aria-labelledby="about-title" tabIndex={-1}>

@@ -4,12 +4,14 @@ import { profile } from "../../src/content/profile";
 import { projectPages } from "./routes";
 
 const pages = [
-  { path: "/", title: `${profile.displayName} | ${profile.title}` },
-  ...projectPages.map(({ path, title }) => ({ path, title: `${title} | ${profile.displayName}` })),
+  { path: "/", title: `${profile.displayName} | ${profile.title}`, screenshots: 2 },
+  ...projectPages.map(({ path, title, demo }) => ({
+    path, title: `${title} | ${profile.displayName}`, screenshots: demo ? 2 : 0,
+  })),
 ];
 const viewportWidths = [320, 375, 390, 720, 768, 1024, 1440];
 
-for (const { path, title } of pages) {
+for (const { path, title, screenshots } of pages) {
   test(`${path} has metadata, readable headings and no overflow or accessibility violations`, async ({ page, baseURL }) => {
     const failures: string[] = [];
     page.on("pageerror", (error) => failures.push(error.message));
@@ -39,6 +41,8 @@ for (const { path, title } of pages) {
     await expect(page.locator('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"]')).toHaveCount(0);
 
     const main = page.getByRole("main");
+    const captures = main.getByRole("img").filter({ visible: true });
+    await expect(captures).toHaveCount(screenshots);
     await expect(main).toHaveCount(1);
     await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
     const headings = await main.getByRole("heading").evaluateAll((nodes) =>
@@ -59,6 +63,20 @@ for (const { path, title } of pages) {
       expect(content, `Horizontal overflow at ${width} CSS px`).toBeLessThanOrEqual(viewport);
 
       if (width === 320 || width === 1440) {
+        for (const capture of await captures.all()) {
+          await capture.scrollIntoViewIfNeeded();
+          await expect(capture).toHaveAttribute("alt", /\S/);
+          await expect(capture).toHaveAttribute("loading", "lazy");
+          await expect(capture).toHaveAttribute("sizes", /vw/);
+          await expect(capture).toHaveAttribute("srcset", /\/_next\/image\?/);
+          await expect.poll(() => capture.evaluate((img: HTMLImageElement) => (
+            img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : null
+          ))).toBe("/_next/image");
+          if (path !== "/") {
+            await expect(capture.locator("xpath=ancestor::figure/figcaption")).toHaveText(/\S/);
+          }
+        }
+
         if (width === 320) await page.addScriptTag({ content: axe.source });
         const violations = await page.evaluate(async () => {
           const { axe } = window as Window & { axe?: typeof import("axe-core") };
@@ -89,6 +107,11 @@ test("preview exposes no sitemap URLs and protects public files from indexing", 
   const resume = await request.get(profile.resume);
   expect(resume.headers()["x-robots-tag"]).toContain("noindex");
   expect(resume.headers()["x-powered-by"]).toBeUndefined();
+
+  const projectImage = await request.get("/projects/queueflow/service-desk.webp");
+  expect(projectImage.ok()).toBe(true);
+  expect(projectImage.headers()["content-type"]).toMatch(/^image\/webp/);
+  expect(projectImage.headers()["x-robots-tag"]).toContain("noindex");
 
   await page.goto("/");
   const faviconPath = await page.locator('link[rel="icon"]').getAttribute("href");

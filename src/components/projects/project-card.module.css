@@ -18,7 +18,7 @@
   --artwork-offset: -3px;
 }
 
-.featured {
+.flagship {
   grid-column: 1 / -1;
   grid-template-areas: "copy artwork";
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
@@ -34,7 +34,7 @@
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
 
-.featured .copy {
+.flagship .copy {
   align-self: center;
   padding: clamp(1.5rem, 4vw, 3.5rem);
 }
@@ -52,7 +52,7 @@
   text-wrap: balance;
 }
 
-.featured h3 {
+.flagship h3 {
   margin-block: var(--space-2) var(--space-3);
   font-size: clamp(2.75rem, 5.25vw, 5rem);
   letter-spacing: var(--tracking-display);
@@ -65,7 +65,7 @@
   line-height: 1.55;
 }
 
-.featured .description {
+.flagship .description {
   font-size: clamp(1rem, 1.6vw, 1.125rem);
 }
 
@@ -153,7 +153,6 @@
   position: relative;
   display: grid;
   min-inline-size: 0;
-  block-size: clamp(8rem, 13vw, 10.5rem);
   grid-area: artwork;
   overflow: hidden;
   place-items: center;
@@ -162,14 +161,27 @@
   color: var(--accent-soft);
 }
 
-.featured .artwork {
-  block-size: auto;
+.card:not(.flagship) .artwork {
+  aspect-ratio: 16 / 9;
+}
+
+.flagship .artwork {
   border-block-end: 0;
   border-inline-start: var(--stroke) solid var(--line);
 }
 
 .preview {
   object-fit: contain;
+}
+
+.conceptLabel {
+  position: absolute;
+  inset-block-end: var(--space-1);
+  inset-inline-end: var(--space-2);
+  color: var(--ink-muted);
+  font-family: var(--type-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 
 .clinic {
@@ -378,27 +390,27 @@
 }
 
 @media (42rem < width <= 58rem) {
-  .card:not(.featured) {
+  .card:not(.flagship) {
     grid-template-areas: "copy artwork";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
     grid-template-rows: 1fr;
   }
 
-  .card:not(.featured) .artwork {
-    block-size: auto;
+  .card:not(.flagship) .artwork {
+    aspect-ratio: auto;
     border-block-end: 0;
     border-inline-start: var(--stroke) solid var(--line);
   }
 }
 
 @media (max-width: 42rem) {
-  .featured {
+  .flagship {
     grid-template-areas: "copy" "artwork";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
   }
 
-  .featured .artwork {
+  .flagship .artwork {
     min-block-size: 12rem;
     border-block-start: var(--stroke) solid var(--line);
     border-inline-start: 0;

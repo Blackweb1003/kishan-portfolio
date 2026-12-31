@@ -9,6 +9,7 @@ import styles from "./case-study.module.css";
 export function CaseStudyLayout({ project }: { project: Project }) {
   const { category, title, description, stack, caseStudy, repository, demo, status, source } = project;
   const { problem, audience, workflow, flow, decisions, validation, limitations, gallery } = caseStudy;
+  const productScope = flow.kind === "product-scope";
 
   return (
     <>
@@ -33,11 +34,16 @@ export function CaseStudyLayout({ project }: { project: Project }) {
                   {repository && (
                     <ActionLink href={repository} accessibleLabel={`View source for ${title} on GitHub`}>View source <span aria-hidden="true">↗</span></ActionLink>
                   )}
-                  {demo && <ActionLink href={demo} accessibleLabel={`Open demo for ${title}`}>Open demo <span aria-hidden="true">↗</span></ActionLink>}
+                  {demo && <ActionLink href={demo.url} accessibleLabel={`Open live application for ${title}`}>Open live application <span aria-hidden="true">↗</span></ActionLink>}
                 </div>
               )}
               {source === "private" && <p>Private source</p>}
-              {!demo && <p>No public demo linked.</p>}
+              {demo ? (
+                <>
+                  <p>{demo.access} No recruiter demo account is available.</p>
+                  <p>Render may take a moment to start after inactivity.</p>
+                </>
+              ) : <p>No public demo linked.</p>}
             </div>
           </header>
 
@@ -60,8 +66,11 @@ export function CaseStudyLayout({ project }: { project: Project }) {
           </section>
 
           <section className={styles.wideSection} aria-labelledby="architecture-title">
-            <h2 id="architecture-title" className="section-reveal">{source === "private" ? "Product scope" : "Technical architecture"}</h2>
-            <ArchitectureDiagram flow={flow} traceable={source === "public"} />
+            <h2 id="architecture-title" className="section-reveal">{productScope ? "Product scope" : "Technical architecture"}</h2>
+            {source === "private" && !productScope && (
+              <p className={styles.evidenceNote}>Architecture and workflow are based on the owner’s technical documentation.</p>
+            )}
+            <ArchitectureDiagram flow={flow} traceable={!productScope} />
             {stack && (
               <div className={styles.stack}>
                 <h3>Technology stack</h3>
@@ -71,6 +80,22 @@ export function CaseStudyLayout({ project }: { project: Project }) {
               </div>
             )}
           </section>
+
+          {gallery?.length ? (
+            <section className={styles.wideSection} aria-labelledby="screenshots-title">
+              <h2 id="screenshots-title" className="section-reveal">Screenshots</h2>
+              <div className={styles.gallery}>
+                {gallery.map(({ src, alt, caption }) => (
+                  <figure key={src}>
+                    <div className={styles.screenshot}>
+                      <ProjectScreenshot src={src} alt={alt} sizes="(max-width: 42rem) 92vw, (max-width: 82rem) 46vw, 584px" />
+                    </div>
+                    <figcaption>{caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           {decisions?.length ? (
             <section className={styles.detailSection} aria-labelledby="decisions-title">
@@ -95,22 +120,6 @@ export function CaseStudyLayout({ project }: { project: Project }) {
               </ul>
             </div>
           </section>
-
-          {gallery?.length ? (
-            <section className={styles.wideSection} aria-labelledby="screenshots-title">
-              <h2 id="screenshots-title" className="section-reveal">Screenshots</h2>
-              <div className={styles.gallery}>
-                {gallery.map(({ src, alt, caption }) => (
-                  <figure key={src}>
-                    <div className={styles.screenshot}>
-                      <ProjectScreenshot src={src} alt={alt} sizes="(max-width: 42rem) 92vw, (max-width: 82rem) 46vw, 584px" />
-                    </div>
-                    <figcaption>{caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          ) : null}
         </article>
         <footer className={styles.footer}>
           <BackToWorkLink />
