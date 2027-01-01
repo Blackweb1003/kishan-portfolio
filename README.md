@@ -47,11 +47,29 @@ The test runner builds a non-indexable production preview on port 3108. Set `PLA
 
 Initial setup requires owner approval for publication, the branch rename, and the remote. After seeding `main` and `develop` in the approved repository, confirm `main` is the default and verify that GitHub Actions reports a successful `Portfolio checks` result. Require a pull request and that exact check from GitHub Actions for both branches, apply protection to administrators, and keep force pushes and deletion disabled. Confirm the check appears in the merge box on the first pull request. GitHub supports protected branches on public repositories on GitHub Free and requires a successful check in that repository within the previous seven days. [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
 
-Phase 9B will handle the Vercel connection separately. Once connected and approved, `develop` is the integration preview and `main` is the production branch. Review the preview before promoting `develop` to `main`. [Vercel deployment environments](https://vercel.com/docs/deployments/environments)
+## Vercel deployment
 
-### Indexing configuration
+The `kishan-portfolio` project runs on Vercel Hobby with the Next.js preset, the repository root, Node.js 24, and the checked-in `package-lock.json`. Both hosted URLs require an authorized Vercel sign-in. [Production](https://kishan-portfolio-lovat.vercel.app/) · [Develop Preview](https://kishan-portfolio-git-develop-blackweb1003s-projects.vercel.app/) · [Verification results](docs/decisions.md#phase-9b--vercel-deployment-and-verification)
 
-Previews use `noindex` and omit canonical URLs and sitemap entries by default. Crawlers can read the indexing directives on HTML and downloadable assets. For an approved public release, set `PORTFOLIO_SITE_URL` to the approved HTTPS origin and `PORTFOLIO_INDEXABLE=true` **at build time**. That enables canonical URLs, the branded Open Graph image, and the sitemap. Keep both settings scoped to the approved public build.
+1. In the owner’s Hobby scope, check for an existing project connected to `Blackweb1003/kishan-portfolio`. If there is none, create `kishan-portfolio` without connecting Git yet.
+2. Set Deployment Protection to **Vercel Authentication → All Deployments** before connecting or deploying. The production and preview URLs require an authorized Vercel sign-in. Obtain explicit owner approval before any step that can trigger the first deployment, which Vercel targets at Production. [Deployment protection](https://vercel.com/docs/deployment-protection) · [Deployment environments](https://vercel.com/docs/deployments/environments)
+3. Grant the Vercel GitHub App access to the approved portfolio repository only and connect it to the project. Confirm `main` is the production branch and use it for the first deployment. [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github)
+4. After the initial deployment, Git updates to `main` build Production and normally update its production alias when the build succeeds. Updates to `develop` build Preview and update its branch URL independently. Other non-production branches and pull requests can also generate previews. Review the `develop` preview and wait for GitHub’s required CI before merging a promotion pull request into `main`. [Deployment environments](https://vercel.com/docs/deployments/environments)
+
+### Build-time environment variables
+
+| Variable | Production and Preview during Phase 9B |
+| --- | --- |
+| `PORTFOLIO_INDEXABLE` | Set to `false`. |
+| `PORTFOLIO_SITE_URL` | Unset. |
+
+These defaults send `noindex` directives on HTML and downloadable assets, omit canonicals, and return an empty sitemap. Vercel Authentication gates access independently of these indexing settings. The application requires no secrets. Environment changes apply to subsequent builds. After separate public-release approval, set `PORTFOLIO_SITE_URL` to the approved HTTPS origin and `PORTFOLIO_INDEXABLE=true` together for the approved Production build to enable canonicals, the branded Open Graph image, and the sitemap. [Vercel environment variables](https://vercel.com/docs/environment-variables)
+
+### Rollback
+
+1. Record the affected deployment and commit. In Vercel’s project overview, choose **Instant Rollback**, select the immediately previous eligible production deployment on Hobby, and confirm. Vercel reassigns the production domain to the existing build, including that build’s original environment settings. The first production deployment has no earlier target.
+2. Verify the production URL, deployed commit, access protection, indexing directives, and critical actions. Revert or fix the source through `feature/*` → `develop` → `main` pull requests and confirm CI and the preview. If there is no eligible previous deployment, ship the correction through this workflow.
+3. After an Instant Rollback, Vercel stops automatically assigning production domains. Once the corrected deployment is verified, use **Manage** on the Production Deployment tile to promote it and restore automatic assignment. [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)
 
 ## Stack and structure
 
